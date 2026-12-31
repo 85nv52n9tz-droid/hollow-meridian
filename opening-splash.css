@@ -95,3 +95,22 @@ background-repeat:repeat,repeat,no-repeat!important;background-size:47px 34px,72
    decodes; the exact same URL is already used for the blurred margins. */
 .openingSplashArt{background:radial-gradient(ellipse at 50% 42%,#384864 0%,#18273f 47%,#0c1628 90%)}
 html[data-opening-splash] .openingSplashArt{background:url('opening-splash.webp') center/contain no-repeat,radial-gradient(ellipse at 50% 42%,#384864 0%,#18273f 47%,#0c1628 90%)}
+/* Edge-to-edge portrait cover. The illustrated extension fills the measured
+   phone viewport without stretching; title and tap target remain safe. */
+html[data-opening-splash] #openingSplash{height:100%;bottom:auto;width:100%}
+html[data-hm-standalone][data-opening-splash] #openingSplash{height:var(--hm-standalone-height,100dvh)}
+html[data-opening-splash] #openingSplash::before{display:none!important}
+.openingSplashArt,.openingSplashTitle{position:absolute;inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;margin:0}
+html[data-opening-splash] .openingSplashArt{background:url('opening-splash-full.webp') center/cover no-repeat,#101b30}
+.openingSplashArt img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.openingSplashVeil{display:block;background:linear-gradient(180deg,rgba(4,11,24,.26) 0%,rgba(4,11,24,.08) 15%,transparent 27%,transparent 80%,rgba(4,11,24,.18) 100%)}
+.openingSplashKicker{left:max(7%,env(safe-area-inset-left,0px));right:max(7%,env(safe-area-inset-right,0px));top:max(5%,calc(env(safe-area-inset-top,0px) + 12px));font-size:clamp(20px,6.3vw,43px);line-height:1.1}
+.openingSplashTitle h2{left:8%;right:8%;top:calc(max(5%,calc(env(safe-area-inset-top,0px) + 12px)) + clamp(30px,8vw,52px));font-size:clamp(22px,7.1vw,44px)}
+.openingSplashEnter{width:min(62%,310px);height:50px;bottom:max(5.4%,calc(env(safe-area-inset-bottom,0px) + 14px));font-size:clamp(20px,5.3vw,31px);min-height:44px}
+.openingSplashCaption{bottom:max(2.8%,calc(env(safe-area-inset-bottom,0px) + 4px));font-size:10px;left:5%;right:5%}
+@media(max-height:620px){.openingSplashKicker{top:max(3%,calc(env(safe-area-inset-top,0px) + 8px))}.openingSplashTitle h2{top:calc(max(3%,calc(env(safe-area-inset-top,0px) + 8px)) + 29px)}.openingSplashEnter{bottom:max(4.7%,calc(env(safe-area-inset-bottom,0px) + 10px))}.openingSplashCaption{bottom:max(2.3%,calc(env(safe-area-inset-bottom,0px) + 2px))}}
+.openingSplashKicker{top:max(7.8%,calc(env(safe-area-inset-top,0px) + 12px))}
+.openingSplashTitle h2{top:calc(max(7.8%,calc(env(safe-area-inset-top,0px) + 12px)) + clamp(30px,8vw,52px))}
+.openingSplashEnter{bottom:max(7.1%,calc(env(safe-area-inset-bottom,0px) + 14px))}
+.openingSplashCaption{bottom:max(4.4%,calc(env(safe-area-inset-bottom,0px) + 4px))}
+@media(max-height:620px){.openingSplashKicker{top:max(5%,calc(env(safe-area-inset-top,0px) + 8px))}.openingSplashTitle h2{top:calc(max(5%,calc(env(safe-area-inset-top,0px) + 8px)) + 29px)}.openingSplashEnter{bottom:max(6.5%,calc(env(safe-area-inset-bottom,0px) + 10px))}.openingSplashCaption{bottom:max(3.9%,calc(env(safe-area-inset-bottom,0px) + 2px))}}

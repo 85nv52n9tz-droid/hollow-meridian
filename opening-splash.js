@@ -58,8 +58,10 @@
  }
  function preloadAtlas(){
   if(atlasPromise)return atlasPromise;
-  const set=innerWidth<=340?320:390;
-  atlasFrames=Array.from({length:6},(_,i)=>'opening-cloth-'+set+'-'+i+'.webp?title=v3');
+  // Choose the matching viewport aspect, not just width. This avoids a tall
+  // frame sheet being squashed on Safari's shorter ordinary browser viewport.
+  const rect=splash.getBoundingClientRect(),set=rect.width/Math.max(1,rect.height)>.51?320:390;
+  atlasFrames=Array.from({length:6},(_,i)=>'opening-cloth-'+set+'-'+i+'.webp?title=full1');
   atlasPromise=Promise.all(atlasFrames.map(src=>new Promise((resolve,reject)=>{
    const im=new Image();im.onload=()=>{if(typeof im.decode==='function')im.decode().catch(()=>{}).then(()=>resolve(im));else resolve(im)};im.onerror=reject;im.src=src;
   }))).then(images=>{atlasStatus='ready';return images},()=>{atlasStatus='failed';return []});
