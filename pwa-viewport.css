@@ -1,0 +1,38 @@
+/* Isolated home-screen display-mode layout. Body and frame inherit the same
+   measured height; the original --bottom adds safe-area-inset-bottom once.
+   No changes to normal browser layout, camera scale or controls. */
+html[data-hm-standalone],html[data-hm-standalone] body{
+ height:100%;max-height:none;min-height:0;margin:0;overflow:hidden;
+}
+html[data-hm-standalone] #game{
+ position:fixed;top:0;right:0;bottom:auto;left:0;
+ width:100%;height:var(--hm-standalone-height,100vh);
+ min-height:0;max-height:none;margin:0;
+}
+html[data-hm-standalone] #frame{
+ width:100%;height:100%;min-height:0;max-height:none;aspect-ratio:auto;
+}
+html[data-hm-standalone] #world{
+ width:100%;height:100%;object-fit:fill;
+}
+/* Standalone header stays away from the physical notch/edges, without scaling
+   the text or changing the approved clock/location/main-tracker order. */
+html[data-hm-standalone] #game #climateHud{
+ top:calc(var(--top) + 6px);left:calc(max(7px,env(safe-area-inset-left,0px)) + 6px);
+}
+html[data-hm-standalone] #game .topOverlay{
+ top:calc(var(--top) + 6px);transform:none;filter:none;
+}
+html[data-hm-standalone] #game #wayfinderStack{
+ top:calc(var(--top) + 6px);right:calc(max(6px,env(safe-area-inset-right,0px)) + 6px);
+}
+html[data-hm-standalone] #game #sceneBadge{max-width:calc(100vw - 256px)}
+html[data-hm-standalone] #game :is(#climateHud,#sceneBadge,#mainStoryTracker){
+ transform:none;filter:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+ -webkit-font-smoothing:antialiased;text-shadow:none;
+}
+html[data-hm-standalone] #game :is(#climateHud,#mainStoryTracker) *{filter:none;text-shadow:none}
+@media(max-width:350px){
+ html[data-hm-standalone] #game #climateHud{left:calc(max(6px,env(safe-area-inset-left,0px)) + 6px)}
+ html[data-hm-standalone] #game #sceneBadge{max-width:calc(100vw - 242px)}
+}
