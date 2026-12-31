@@ -1,0 +1,58 @@
+/* Allotment uses existing Astrolabe lacquer, brass and original fonts. */
+.farmShell{display:grid;gap:8px;clear:both}
+#panel .farmLedger{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#e8d7b0;padding:9px;border:1px solid #b7955e;background:#08183d99;border-radius:5px;margin:0}
+#panel .farmLedger b{font-family:Eczar,serif!important;font-size:19px;line-height:1}
+.farmLedger span,.farmPlot span,.farmPlot small,.farmShopRow small{font-size:12px;color:#cadce5;line-height:1.2}
+#panel .farmCaption{color:#bed4e6;font-size:13px;line-height:1.35;margin:2px 0 4px}
+.farmTabs{display:flex;gap:5px}
+#panel .farmTabs button,#panel button.farmAction{flex:1;min-height:44px;padding:6px;font-size:14px;line-height:1.2;color:#f6e4c0;background:linear-gradient(#29517e,#152b52);border:1px solid #b79761;border-radius:5px;box-shadow:var(--rim);white-space:normal}
+#panel .farmTabs button[aria-pressed=true]{background:linear-gradient(#806138,#3c3151);outline:1px solid #ffe1a2;color:#ffefbf}
+#panel button.farmAction{width:100%;margin:3px 0}
+#panel button.farmAction:disabled{opacity:.4;cursor:not-allowed}
+.farmPlots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:2px 0 8px}
+#panel .farmPlot{padding:5px 4px;border:1px solid #668095;background:linear-gradient(145deg,#213d64,#102249);border-radius:5px;display:grid;gap:4px;min-width:0;text-align:center;cursor:pointer;min-height:94px;align-content:start;color:#f0deaf}
+#panel .farmPlot[aria-pressed=true]{border:2px solid #ffdb8b;padding:4px 3px;box-shadow:0 0 8px #ffcb705e}
+#panel .farmPlot strong{font-size:13px;line-height:1.1;color:#f9dca7}
+.farmPlot span:not(.farmSoil){color:#dde3d3;font-weight:700;font-size:11px;overflow-wrap:anywhere}
+.farmPlot small{font-size:10px;color:#8ce9d8}
+.farmSoil{height:37px;display:flex;align-items:flex-end;justify-content:space-around;padding:3px;border:2px solid #8d7652;background:repeating-linear-gradient(0deg,#624b38 0px 5px,#815d3c 5px 7px);overflow:hidden;box-shadow:inset 0 2px 2px #2b2521}
+.farmSoil.untended,.farmSoil.locked{background:repeating-linear-gradient(133deg,#4e6b45 0 6px,#71845b 6px 9px);border-color:#728367}
+.farmSoil.locked{filter:saturate(.4);opacity:.65}
+.farmSoil i{width:0;height:0}
+.farmSoil.stage-seed i{width:4px;height:4px;background:#e2cd99;box-shadow:0 1px #33271c}
+.farmSoil.stage-growing i{height:14px;width:10px;background:#83a95d;box-shadow:2px 2px #315239;clip-path:polygon(0 35%,40% 0,60% 35%,100% 20%,80% 70%,58% 100%,42% 100%,20% 70%);transform:translateY(-3px)}
+.farmSoil.stage-ripe i{width:15px;height:23px;background:#80c479;box-shadow:0 2px 0 #30482e;clip-path:polygon(0 25%,25% 12%,38% 0,62% 3%,75% 28%,100% 15%,91% 61%,65% 68%,77% 85%,50% 100%,24% 85%,34% 68%,9% 61%);filter:brightness(1.15)}
+.farmSoil.stage-ripe.crop-berry i{background:linear-gradient(#6ea45a 38%,#bd5370 40%,#e37a85)}
+.farmSoil.stage-ripe.crop-turnip i{background:linear-gradient(#6ea45a 38%,#e3b869 40%,#f0d497)}
+.farmDetail,.farmShopRow{border:1px solid #80684b;background:#09183ba6;border-radius:5px;padding:8px;margin:4px 0}
+.farmSub{color:#f5dca8;font-family:Eczar,serif!important;font-size:17px;line-height:1.2;margin:0 0 4px}
+.farmSeedChoices{display:grid;gap:3px}
+.farmShopRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(98px,.8fr);align-items:center;gap:7px}
+.farmShopRow b{font-size:15px}.farmShopRow small{display:block;margin-top:3px}
+#panel .farmFeedback{font-size:13px;color:#f7d999;border-top:1px solid #a88c59;padding-top:7px;margin:0}
+.farmHealth{margin:.5rem 0;color:#dfd9be}
+@media(max-width:350px){#panel:has(.farmShell){padding:10px}.farmShell{gap:5px}.farmPlots{gap:4px}.farmPlot{min-height:82px!important}.farmSoil{height:30px}.farmPlot span:not(.farmSoil){font-size:10px}#panel .farmLedger{padding:6px}}
+#panel:has(.farmShell)>.close,#panel:has(.farmShell) .close{font-size:0;width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center}
+#panel:has(.farmShell) .close .sigil{height:22px;width:22px;margin:0}
+#panel:has(.farmShell) .subtitle{display:none}
+#panel:has(.farmShell) #panelTitle{font-size:22px;line-height:1.2;margin:4px 50px 12px 0;min-height:32px}
+#panel:has(.farmShell) .farmPlot{min-height:86px}
+@media(max-width:350px){#panel:has(.farmShell) #panelTitle{font-size:18px;line-height:1.2;margin:5px 49px 8px 0}#panel:has(.farmShell) .farmPlot{min-height:76px!important}.farmPlot small{font-size:9px}.farmCaption{font-size:12px!important}}
+#panel .farmHead{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:7px;background:linear-gradient(105deg,#2852a5,#10215c);padding:5px 0;margin:-5px 0 5px;border-bottom:1px solid #af986b}
+#panel .farmHead #panelTitle{flex:1;margin:0;font-size:21px;white-space:normal;line-height:1.15;min-height:0}
+#panel .farmHead .close{flex:none;float:none;position:static;margin:0}
+@media(max-width:350px){#panel .farmHead #panelTitle{font-size:19px}}
+
+.farmSoil{position:relative;height:55px;border:3px solid #8f6c47;box-shadow:inset 0 2px #3b2a21;background:repeating-linear-gradient(180deg,#966b43 0 6px,#66422d 6px 9px);align-items:flex-end;padding-bottom:6px}
+.farmSoil.soil-wet{background:repeating-linear-gradient(180deg,#57382b 0 6px,#302821 6px 9px);border-color:#6f8f83}
+.farmSoil.stage-seed i{width:5px;height:5px;background:#e7cb86;box-shadow:0 2px #34251d;transform:translateY(-7px)}
+.farmSoil.stage-growing i{width:13px;height:18px;clip-path:polygon(44% 100%,40% 60%,4% 40%,0 8%,40% 13%,52% 48%,85% 0,100% 26%,64% 62%,59% 100%);background:linear-gradient(#a1c66d,#436f3f);animation:farm-leaf-sway 1.9s ease-in-out infinite alternate;transform-origin:50% 100%}
+.farmSoil.stage-ripe i{width:16px;height:32px;clip-path:polygon(20% 0,45% 12%,76% 0,100% 30%,82% 52%,98% 65%,69% 100%,32% 100%,5% 72%,19% 50%,0 20%);animation:farm-leaf-sway 2.2s ease-in-out infinite alternate;transform-origin:50% 100%}
+.farmSoil.stage-ripe.crop-turnip i{background:linear-gradient(#87b960 38%,#e8bd72 40%,#fae0a2 86%,#996f4a)}
+.farmSoil.stage-ripe.crop-berry i{background:radial-gradient(circle at 22% 60%,#f98a9a 0 14%,transparent 15%),radial-gradient(circle at 74% 56%,#d34c6b 0 20%,transparent 21%),radial-gradient(circle at 45% 81%,#f36d89 0 24%,transparent 25%),linear-gradient(#8bc064,#416841)}
+.farmSoil.stage-ripe.crop-leaf i{background:linear-gradient(80deg,#4a8e4a,#a8db85,#4c9c58)}
+.farmSoil.soil-wet .farmSpark,.farmSoil.stage-ripe .farmSpark{position:absolute;left:15%;top:24%;width:4px;height:3px;background:#a7e4ef;box-shadow:36px 21px #91c7d1;animation:farm-glint 1.7s infinite}
+.farmSoil.stage-ripe .farmSpark{background:#ffecb1;box-shadow:32px 15px #ffd98d}
+@keyframes farm-leaf-sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}@keyframes farm-glint{0%,100%{opacity:.1}50%{opacity:.85}}
+@media(prefers-reduced-motion:reduce){.farmSoil i,.farmSoil .farmSpark{animation:none}}
+html[data-reduced-effects=true] .farmSoil i,html[data-reduced-effects=true] .farmSoil .farmSpark{animation:none}
