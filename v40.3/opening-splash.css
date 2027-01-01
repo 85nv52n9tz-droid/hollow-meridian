@@ -1,0 +1,116 @@
+/* Only the boot gate can reveal the static overlay. No login or campaign controls. */
+#openingSplash{display:none}
+html[data-opening-splash] #openingSplash{display:block;position:fixed;inset:0;z-index:2147483640;overflow:hidden;isolation:isolate;background:#0c1628;color:#f2dbad;opacity:1;pointer-events:auto;touch-action:none;user-select:none}
+html[data-opening-splash] #game,html[data-opening-splash] #overlay{pointer-events:none}
+html[data-opening-splash] #openingSplash.openingSplashFade{opacity:0;transition:opacity .4s ease}
+.openingSplashArt{position:absolute;inset:0;margin:auto;max-width:760px;background:radial-gradient(ellipse at 50% 42%,#384864 0%,#18273f 47%,#0c1628 90%)}
+.openingSplashArt img{width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block}
+.openingSplashVeil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,17,32,.07) 20%,transparent 51%,rgba(8,14,26,.75) 76%,#101a2b 100%);pointer-events:none}
+.openingSplashTitle{position:absolute;text-align:center;left:env(safe-area-inset-left,0px);right:env(safe-area-inset-right,0px);bottom:max(6.2vh,calc(env(safe-area-inset-bottom,0px) + 24px));padding:0 max(5vw,12px);text-shadow:0 3px 8px #060c19}
+.openingSplashKicker{display:block;font:700 clamp(10px,3vw,16px)/1.25 Georgia,serif;letter-spacing:.25em;color:#edcf90}
+.openingSplashRule{display:block;margin:9px auto 7px;line-height:12px;font-size:11px;color:#d6a96d;position:relative}
+.openingSplashRule::before,.openingSplashRule::after{content:"";display:inline-block;vertical-align:middle;width:min(21vw,110px);height:1px;background:linear-gradient(90deg,transparent,#bd975b);margin:0 9px}
+.openingSplashRule::after{transform:scaleX(-1)}
+.openingSplashTitle h2{margin:0;color:#fff0d1;font:700 clamp(28px,8vw,56px)/1.02 Georgia,serif;letter-spacing:.01em;text-wrap:balance}
+.openingSplashCaption{display:block;margin:15px auto 0;color:#c7d3dc;font:600 clamp(11px,3.3vw,14px)/1.24 system-ui,sans-serif;letter-spacing:.06em}
+@media(prefers-reduced-motion:reduce){html[data-opening-splash] #openingSplash.openingSplashFade{transition:none}}
+/* Persistent title: the canvas takes over only after an explicit Enter. */
+.openingSplashEnter{display:block;min-height:52px;width:min(100%,282px);margin:24px auto 0;padding:14px 24px;color:#fff0d1;border:1px solid #daba78;border-radius:6px;background:linear-gradient(180deg,#345576,#172e48);box-shadow:0 4px 20px #070e1caa,inset 0 0 0 3px #182a42,inset 0 0 0 4px #8b754c;font:700 clamp(14px,4.2vw,19px)/1.25 Georgia,serif;text-transform:uppercase;letter-spacing:.095em;cursor:pointer}
+.openingSplashEnter span{margin-left:6px;color:#e8c388;font-size:1.25em;line-height:0}
+.openingSplashEnter:focus-visible{outline:3px solid #f2d8a1;outline-offset:4px}
+.openingSplashEnter:disabled{opacity:.75;cursor:wait}
+.openingSplashCaption{margin-top:11px}
+#openingSplash.openingSplashPulling{background:transparent!important}
+#openingSplash.openingSplashPulling>.openingSplashArt,#openingSplash.openingSplashPulling>.openingSplashVeil,#openingSplash.openingSplashPulling>.openingSplashTitle{visibility:hidden}
+.openingSplashMesh{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#openingSplash.openingSplashSimplePull{transform:translateX(105%);opacity:0;transition:transform .22s ease-in,opacity .22s ease-in}
+/* The premium artwork already has a complete ornamental frame and button
+   cartouche. Preserve all four edges; never crop or cover the illustration. */
+html[data-opening-splash] #openingSplash{background:radial-gradient(ellipse at 50% 46%,#253953,#101c30 64%,#080f20)}
+.openingSplashArt,.openingSplashTitle{width:min(100vw,66.6667dvh,760px);aspect-ratio:2/3;height:auto;inset:0;margin:auto;max-width:none}
+.openingSplashArt img{object-fit:contain;object-position:center}
+.openingSplashVeil{display:none}
+.openingSplashTitle{padding:0;pointer-events:none}
+.openingSplashKicker{position:absolute;top:4.4%;left:10%;right:10%;font:700 clamp(16px,5.2vw,36px)/1.1 Georgia,serif;letter-spacing:.09em;color:#f7deab}
+.openingSplashRule{display:none}
+.openingSplashTitle h2{position:absolute;top:9.3%;left:10%;right:10%;font:700 clamp(18px,6vw,43px)/1.04 Georgia,serif;color:#ead3a1;letter-spacing:.04em}
+.openingSplashEnter{position:absolute;bottom:1.1%;left:50%;transform:translateX(-50%);width:48%;height:7.9%;min-height:44px;padding:0 4px;margin:0;background:transparent;border:0;box-shadow:none;border-radius:9px;pointer-events:auto;font-size:clamp(12px,3.6vw,25px);color:#fff0d1;text-shadow:0 2px 4px #02050a}
+.openingSplashEnter:hover,.openingSplashEnter:focus-visible{background:rgba(213,178,103,.09)}
+.openingSplashEnter:focus-visible{outline:2px solid #e2be7c;outline-offset:-6px}
+.openingSplashCaption{position:absolute;bottom:-2.6%;left:0;right:0;margin:0;color:#a8bad5;font-size:10px;line-height:1.1}
+@media(max-height:600px){.openingSplashCaption{bottom:-3%}}
+/* Extend the illustration into the portrait phone's extra top/bottom room,
+   rather than leaving plain bars or cropping any original ornamental edge. */
+html[data-opening-splash] #openingSplash::before{content:"";position:absolute;inset:-24px;background:linear-gradient(180deg,rgba(6,13,28,.62),rgba(10,19,33,.35) 42%,rgba(6,13,28,.65)),url('opening-splash.webp') center/cover no-repeat;filter:blur(20px) saturate(.55);transform:scale(1.04);z-index:-1;pointer-events:none}
+html[data-opening-splash] #openingSplash.openingSplashPulling::before{display:none}
+/* Native Hollow Meridian engraved book serif; typography lives in the art. */
+@font-face{font-family:MeridianTitle;src:url(fonts/Eczar_700Bold.woff) format('woff');font-weight:700;font-display:swap}
+.openingSplashKicker,.openingSplashTitle h2,.openingSplashEnter{font-family:MeridianTitle,Georgia,serif;font-weight:700;color:#f4d69c;text-shadow:0 2px 3px #07101e,0 0 13px #a17a3338}
+.openingSplashKicker{top:4.1%;font-size:clamp(18px,5.9vw,36px);line-height:1.1;letter-spacing:.045em}
+.openingSplashTitle h2{top:9.1%;font-size:clamp(18px,6.4vw,40px);letter-spacing:.025em;line-height:1.02}
+.openingSplashEnter{font-size:clamp(16px,4.7vw,27px);letter-spacing:.035em;text-transform:none;background:none!important;border:none!important;outline:0;box-shadow:none!important;bottom:1.2%;width:47%}
+.openingSplashEnter:focus-visible{text-shadow:0 2px 3px #07101e,0 0 13px #e3bd6a}
+/* V2 renders identical pre-deformed transparent frames, avoiding Safari's
+   canvas mesh differences. Six small sheets per aspect, predecoded first. */
+.openingSplashAtlas,.openingSplashSheet{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.openingSplashSheet{background-repeat:no-repeat;background-size:300% 200%;background-position:0 0}
+#openingSplash.openingSplashConeFallback{transform-origin:100% 50%;animation:openingCone 2.6s cubic-bezier(.28,.02,.48,1) forwards;will-change:clip-path,transform}
+@keyframes openingCone{
+ 0%{transform:scale(1);clip-path:polygon(0 0,38% 0,74% 0,100% 0,100% 50%,100% 100%,74% 100%,38% 100%,0 100%)}
+ 23%{transform:scale(.94,.98);clip-path:polygon(0 1%,38% 13%,74% 28%,100% 46%,100% 50%,100% 54%,74% 72%,38% 87%,0 99%)}
+ 47%{transform:scale(.67,.77);clip-path:polygon(0 4%,35% 16%,75% 42%,100% 49%,100% 50%,100% 51%,75% 58%,35% 84%,0 96%)}
+ 73%{transform:scale(.25,.49);clip-path:polygon(0 20%,38% 29%,75% 46%,100% 49%,100% 50%,100% 51%,75% 54%,38% 71%,0 80%)}
+ 100%{transform:scale(.005,.005);clip-path:polygon(0 48%,35% 49%,75% 49.5%,100% 50%,100% 50%,100% 50%,75% 50.5%,35% 51%,0 52%)}
+}
+/* Aged gilt lettering: soft gold patina, granular engraved texture and
+   recessed shadow rather than a flat bright-yellow typeset label. */
+.openingSplashKicker,.openingSplashTitle h2,.openingSplashEnter{
+ color:transparent!important;-webkit-text-fill-color:transparent;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='60' viewBox='0 0 72 60'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.77' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .33 0 0 0 0 .24 0 0 0 0 .1 0 0 0 .75 -.13'/%3E%3C/filter%3E%3Crect width='72' height='60' filter='url(%23grain)' opacity='.88'/%3E%3C/svg%3E"),linear-gradient(173deg,#e3c08a 0%,#b08b54 25%,#cda66b 47%,#9c753d 70%,#c49d63 100%)!important;
+ background-repeat:repeat,no-repeat!important;background-size:72px 60px,100% 100%!important;
+ background-blend-mode:multiply!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ text-shadow:none!important;filter:drop-shadow(0 1px .2px #382a18) drop-shadow(0 2px 2px #060c19);
+}
+.openingSplashEnter{background-color:transparent!important}
+.openingSplashEnter:focus-visible{filter:drop-shadow(0 1px .2px #382a18) drop-shadow(0 2px 2px #060c19) drop-shadow(0 0 5px #caa36d66)}
+@font-face{font-family:MeridianMedieval;src:url(fonts/CormorantGaramond_700Bold.ttf) format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:MeridianMedieval;src:url(fonts/CormorantGaramond_700Bold_Italic.ttf) format('truetype');font-weight:700;font-style:italic;font-display:swap}
+.openingSplashKicker,.openingSplashTitle h2,.openingSplashEnter{font-family:MeridianMedieval,Georgia,serif;font-weight:700}
+.openingSplashKicker{font-size:clamp(19px,6.2vw,41px);letter-spacing:.048em;top:3.6%}
+.openingSplashKicker .illuminated{font-size:1.3em;line-height:.87;letter-spacing:.025em}
+.openingSplashTitle h2{font-size:clamp(22px,7vw,43px);font-style:italic;top:8.8%;letter-spacing:.015em}
+.openingSplashEnter{font-size:clamp(18px,5.2vw,29px);letter-spacing:.025em}
+/* Small irregular olive patina/moss deposits, sparingly placed on the aged
+   gold letters rather than tinting the whole title green. */
+.openingSplashKicker,.openingSplashTitle h2,.openingSplashEnter{
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='47' height='34' viewBox='0 0 47 34'%3E%3Cg fill='%236b793d' opacity='.68'%3E%3Cpath d='M2 4l3-1 2 2-1 2-5 1zM13 13l2-3 4 1 1 3-4 1zM30 4l3-2 3 1-1 3-4 1zM38 24l3-2 3 2-2 3-3-1zM19 29l2-3 4 1 1 3-3 2z'/%3E%3C/g%3E%3Cg fill='%2388944d' opacity='.46'%3E%3Cpath d='M5 3l2-1 2 2-3 1zM18 11l3 1-1 2-2-1zM28 5l2-1 2 2-3 1zM42 23l2-1 1 2-2 1zM21 26l2-1 2 1-1 2z'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='60' viewBox='0 0 72 60'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.77' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .33 0 0 0 0 .24 0 0 0 0 .1 0 0 0 .75 -.13'/%3E%3C/filter%3E%3Crect width='72' height='60' filter='url(%23grain)' opacity='.88'/%3E%3C/svg%3E"),linear-gradient(173deg,#e3c08a 0%,#b08b54 25%,#cda66b 47%,#9c753d 70%,#c49d63 100%)!important;
+background-repeat:repeat,repeat,no-repeat!important;background-size:47px 34px,72px 60px,100% 100%!important;background-blend-mode:normal,multiply,normal!important;
+}
+/* The tap target is text only, even after replay or Safari's focus restoration. */
+.openingSplashEnter,.openingSplashEnter:active,.openingSplashEnter:focus,.openingSplashEnter:focus-visible,.openingSplashEnter:hover{
+ -webkit-appearance:none!important;appearance:none!important;border:0!important;outline:0!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent;
+}
+/* Original immutable poster also paints as the art backing while its img
+   decodes; the exact same URL is already used for the blurred margins. */
+.openingSplashArt{background:radial-gradient(ellipse at 50% 42%,#384864 0%,#18273f 47%,#0c1628 90%)}
+html[data-opening-splash] .openingSplashArt{background:url('opening-splash.webp') center/contain no-repeat,radial-gradient(ellipse at 50% 42%,#384864 0%,#18273f 47%,#0c1628 90%)}
+/* Edge-to-edge portrait cover. The illustrated extension fills the measured
+   phone viewport without stretching; title and tap target remain safe. */
+html[data-opening-splash] #openingSplash{height:100%;bottom:auto;width:100%}
+html[data-hm-standalone][data-opening-splash] #openingSplash{height:var(--hm-standalone-height,100dvh)}
+html[data-opening-splash] #openingSplash::before{display:none!important}
+.openingSplashArt,.openingSplashTitle{position:absolute;inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;margin:0}
+html[data-opening-splash] .openingSplashArt{background:url('opening-splash-full.webp') center/cover no-repeat,#101b30}
+.openingSplashArt img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.openingSplashVeil{display:block;background:linear-gradient(180deg,rgba(4,11,24,.26) 0%,rgba(4,11,24,.08) 15%,transparent 27%,transparent 80%,rgba(4,11,24,.18) 100%)}
+.openingSplashKicker{left:max(7%,env(safe-area-inset-left,0px));right:max(7%,env(safe-area-inset-right,0px));top:max(5%,calc(env(safe-area-inset-top,0px) + 12px));font-size:clamp(20px,6.3vw,43px);line-height:1.1}
+.openingSplashTitle h2{left:8%;right:8%;top:calc(max(5%,calc(env(safe-area-inset-top,0px) + 12px)) + clamp(30px,8vw,52px));font-size:clamp(22px,7.1vw,44px)}
+.openingSplashEnter{width:min(62%,310px);height:50px;bottom:max(5.4%,calc(env(safe-area-inset-bottom,0px) + 14px));font-size:clamp(20px,5.3vw,31px);min-height:44px}
+.openingSplashCaption{bottom:max(2.8%,calc(env(safe-area-inset-bottom,0px) + 4px));font-size:10px;left:5%;right:5%}
+@media(max-height:620px){.openingSplashKicker{top:max(3%,calc(env(safe-area-inset-top,0px) + 8px))}.openingSplashTitle h2{top:calc(max(3%,calc(env(safe-area-inset-top,0px) + 8px)) + 29px)}.openingSplashEnter{bottom:max(4.7%,calc(env(safe-area-inset-bottom,0px) + 10px))}.openingSplashCaption{bottom:max(2.3%,calc(env(safe-area-inset-bottom,0px) + 2px))}}
+.openingSplashKicker{top:max(7.8%,calc(env(safe-area-inset-top,0px) + 12px))}
+.openingSplashTitle h2{top:calc(max(7.8%,calc(env(safe-area-inset-top,0px) + 12px)) + clamp(30px,8vw,52px))}
+.openingSplashEnter{bottom:max(7.1%,calc(env(safe-area-inset-bottom,0px) + 14px))}
+.openingSplashCaption{bottom:max(4.4%,calc(env(safe-area-inset-bottom,0px) + 4px))}
+@media(max-height:620px){.openingSplashKicker{top:max(5%,calc(env(safe-area-inset-top,0px) + 8px))}.openingSplashTitle h2{top:calc(max(5%,calc(env(safe-area-inset-top,0px) + 8px)) + 29px)}.openingSplashEnter{bottom:max(6.5%,calc(env(safe-area-inset-bottom,0px) + 10px))}.openingSplashCaption{bottom:max(3.9%,calc(env(safe-area-inset-bottom,0px) + 2px))}}

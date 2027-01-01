@@ -1,8 +1,8 @@
 # Hollow Meridian — The Ninth Bell
 
-Version 40.2 • Chapters 1–10 plus the verified downloadable Chapters 11–15 pack, all four Companion Chronicles, wardrobe, tailors, living towns and taverns.
+Version 40.3 • Chapters 1–10 plus the verified downloadable Chapters 11–15 pack, all four Companion Chronicles, wardrobe, tailors, living towns and taverns.
 
-The current Version 40.2 runtime lives in the `v40.2/` directory. The repository root redirects to it on the same origin; the prior Version 39.2 assets remain available for existing open memories and source recovery. This repository is a complete static web game. There is no server, sign-in, purchase, or build step. No content past Chapter 15, QA fixtures, test saves, or developer archives are included.
+The current Version 40.3 runtime lives in the `v40.3/` directory. The repository root redirects to it on the same origin; the prior Version 39.2 assets remain available for existing open memories and source recovery. This repository is a complete static web game. There is no server, sign-in, purchase, or build step. No content past Chapter 15, QA fixtures, test saves, or developer archives are included.
 
 ## GitHub Pages
 1. Open the repository’s Settings → Pages.
