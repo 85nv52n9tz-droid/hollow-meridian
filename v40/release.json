@@ -1,0 +1,7 @@
+{
+  "version": "40",
+  "baseCommit": "466db1812314fcaa5d86dcab0c3d6997298bc8fd",
+  "baseChapters": 10,
+  "downloadableThrough": 15,
+  "packSha256": "473045dc17124907e99b2223a9c8f9c0d56ea698d3eacfdb8520f75159649110"
+}

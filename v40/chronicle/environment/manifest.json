@@ -1,0 +1,114 @@
+{
+  "materials": {
+    "floorboards": "materials/floorboards.png",
+    "oak-timber": "materials/oak-timber.png",
+    "sandstone": "materials/sandstone.png",
+    "cream-plaster": "materials/cream-plaster.png",
+    "terracotta-roof": "materials/terracotta-roof.png",
+    "slate-roof": "materials/slate-roof.png",
+    "cobble": "materials/cobble.png",
+    "ashlar": "materials/ashlar.png",
+    "burgundy-cloth": "materials/burgundy-cloth.png",
+    "teal-cloth": "materials/teal-cloth.png",
+    "ochre-canvas": "materials/ochre-canvas.png",
+    "mossy-paving": "materials/mossy-paving.png"
+  },
+  "props": {
+    "wall-lantern": {
+      "path": "props/wall-lantern.png",
+      "anchor": [
+        64,
+        124
+      ],
+      "view": "preprojected isometric"
+    },
+    "bottle-group": {
+      "path": "props/bottle-group.png",
+      "anchor": [
+        64,
+        124
+      ],
+      "view": "preprojected isometric"
+    },
+    "crockery-shelf": {
+      "path": "props/crockery-shelf.png",
+      "anchor": [
+        64,
+        124
+      ],
+      "view": "preprojected isometric"
+    },
+    "bar-counter": {
+      "path": "props/bar-counter.png",
+      "anchor": [
+        64,
+        124
+      ],
+      "view": "preprojected isometric"
+    },
+    "chair-stool": {
+      "path": "props/chair-stool.png",
+      "anchor": [
+        64,
+        124
+      ],
+      "view": "preprojected isometric"
+    },
+    "barrel": {
+      "path": "props/barrel.png",
+      "anchor": [
+        64,
+        124
+      ],
+      "view": "preprojected isometric"
+    },
+    "flower-planter": {
+      "path": "props/flower-planter.png",
+      "anchor": [
+        64,
+        124
+      ],
+      "view": "preprojected isometric"
+    },
+    "produce-crate": {
+      "path": "props/produce-crate.png",
+      "anchor": [
+        64,
+        124
+      ],
+      "view": "preprojected isometric"
+    },
+    "market-goods": {
+      "path": "props/market-goods.png",
+      "anchor": [
+        64,
+        124
+      ],
+      "view": "preprojected isometric"
+    },
+    "arched-window": {
+      "path": "props/arched-window.png",
+      "anchor": [
+        64,
+        124
+      ],
+      "view": "orthographic front"
+    },
+    "arched-door": {
+      "path": "props/arched-door.png",
+      "anchor": [
+        64,
+        124
+      ],
+      "view": "orthographic front"
+    },
+    "book-teapot-shelf": {
+      "path": "props/book-teapot-shelf.png",
+      "anchor": [
+        64,
+        124
+      ],
+      "view": "preprojected isometric"
+    }
+  }
+}
