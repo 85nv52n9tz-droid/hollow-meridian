@@ -34,12 +34,21 @@ for(let x of [37,322]){rect(x-4,189,8,52,'#131d35');rect(x-9,207,18,21,'#13213c'
 for(let i=0;i<1500;i++){let x=rand(360),y=420-rand(62)*Math.abs(x-180)/180;rect(x,y,3,rand(14),['#0b1d31','#113347','#235765','#488475','#ffc66e'][Math.floor(rand(4.1))])}
 c=ctx;c.imageSmoothingEnabled=false
 const art=['cael','iona','taran','glass-keeper','glass-wisp','glass-mite','road-raider','mire-sprite'].map(n=>{let img=new Image;img.src=new URL('./moonfall/'+n+'-idle.png',import.meta.url).href;return img})
+function marker(i,x,y,scale=1,row=null){
+ c.save();c.translate(x,y);c.scale(scale,scale);c.fillStyle=i<3?'#213b55':'#482b54';c.strokeStyle=i<3?'#ffce70':'#ff8ab6';c.lineWidth=2;
+ c.beginPath();c.ellipse(0,-30,17,23,0,0,7);c.fill();c.stroke();c.beginPath();c.ellipse(0,-54,10,11,0,0,7);c.fill();c.stroke();
+ c.restore();
+}
 // Separate the weapon arm and feet around the original sprite's joints.
 function rig(i,x,y,step,lift,lean,arm,scale=1,row=null,attacking=false){
- const exact=row?speciesFrame(row,attacking)||speciesFrame(row,false):null;
+ let exact=null;try{exact=row?speciesFrame(row,attacking)||speciesFrame(row,false):null}catch(error){/* Loading optional creature art cannot interrupt any actor. */}
  if(i>=3&&exact){const size=(exact.spec.size??[.77,.7,.77,1,.73,.57,.64,.7][i])*scale;c.save();c.translate(x,y);c.rotate(Math.max(-.16,Math.min(.16,lean*.36)));c.scale(size,size*aspect);c.drawImage(exact.img,-72,-132-Math.min(3,Math.abs(step)*2));c.restore();return;}
 
-let img=(i===0&&appearanceImage('battle',attacking))||art[i];if(!(img.naturalWidth||img.width))return
+let img=art[i];
+ if(i===0){try{img=appearanceImage('battle',attacking)||img}catch(error){/* Base sprite remains available even if customizing the art fails. */}}
+ const imageReady=im=>im&&(im instanceof HTMLCanvasElement?im.width>0&&im.height>0:im.complete&&im.naturalWidth>0);
+ if(!imageReady(img)){img=art[i];if(!imageReady(img)){marker(i,x,y,scale,row);return;}}
+if(i===0&&img!==art[i]){c.save();c.translate(x,y);c.rotate(Math.max(-.16,Math.min(.16,lean*.36)));c.scale(.77*scale,.77*scale*aspect);c.drawImage(img,-72,-132-Math.min(3,Math.abs(step)*2));c.restore();return;}
 c.save();c.translate(x,y);let size=[.77,.7,.77,1,.73,.57,.64,.7][i]*scale;c.scale(size,size*aspect);c.translate(-76,-132)
 let foot=[110,120,116,106,112,114,112,113][i],ax=[69,61,58,57,59,101,80,94][i],ay=[61,63,57,74,78,84,72,83][i]
 let path=new Path2D(['M0 0H50V58L67 60L69 79L60 94L0 115Z','M0 0H45V58L62 61L58 80L53 98H0Z','M0 0H50V52L61 54L55 75H49V136H0Z','M0 0H33V67L55 70L63 86L52 110H0Z','M0 0H34V70L59 74L50 99H0Z','M144 60L101 80L93 103L144 136Z','M144 52L87 72L73 77L83 91L144 103Z','M144 68L96 77L90 89L144 110Z'][i])
@@ -109,7 +118,7 @@ const members=v.members||[], enemies=v.enemies||[v.enemy], ids=['cael','iona','t
 artTypes=['cael','iona','taran','glass-keeper','glass-wisp','glass-mite','road-raider','mire-sprite'],artId=rows.map((n,i)=>i<3?i:(speciesArt(n)?.family??Math.max(3,artTypes.indexOf(n?.art)))), pos=[[232,314],[296,247],[302,389],[99,305],[42,196],[48,392],[144,404],[143,194]];
 // Real authoritative formation ranks. Ordinary non-positional battles keep
 // their exact original coordinates; new rank movement animates a short step.
-preloadSpecies(enemies);
+try{preloadSpecies(enemies)}catch{}
 const rankShift={front:-45,mid:0,cover:32},rankProgress=event?.position?(renderLow?1:ease(cl((now-animationStart)/(frame.duration||1000)))):0;
 if(v.position)for(let h of heroes){const role=ids[h],rank=v.position.ranks[role]||'mid';let offset=rankShift[rank]||0;if(event?.actor===role&&event.position){offset=(rankShift[event.position.from]||0)+(rankShift[event.position.to]-rankShift[event.position.from])*rankProgress;}pos[h][0]+=offset;}
 if(foes.length<4)pos[3]=[114,311];if(foes.length<3)pos[4]=[49,392];
@@ -158,7 +167,7 @@ ctx.setTransform(cv.width/360,0,0,cv.height/420,0,0);ctx.imageSmoothingEnabled=f
  y-=Math.abs(step)*5+cheer*11+(artId[h]===4?6+3*bob:0)+jump
  c.save()
  if(dead){c.globalAlpha=1-death;y+=artId[h]===4?-death*53:death*20}
- rig(artId[h],x,y,step*.71,1+bob+lift,lean+dir*(.12*run-.26*hurt+.46*death),.05*bob+step*.39+cheer*1.22+arm,sz*(1-death*.64),enemy?rows[h]:null,!!(enemy&&active&&!low&&p>.20&&p<.76&&!victory&&!dead))
+ rig(artId[h],x,y,step*.71,1+bob+lift,lean+dir*(.12*run-.26*hurt+.46*death),.05*bob+step*.39+cheer*1.22+arm,sz*(1-death*.64),enemy?rows[h]:null,!!(active&&!low&&p>.20&&p<.76&&!victory&&!dead))
  c.restore()
  if(dead)sparks(x,y-33,colors[artId[h]],death,42,54,[0,0,0,23,85,17,47,66][artId[h]])
  if(shield[h]||def&&a.targets.includes(h)){
@@ -193,7 +202,13 @@ ctx.setTransform(cv.width/360,0,0,cv.height/420,0,0);ctx.imageSmoothingEnabled=f
  if(victory)for(let n=0;n<47;n++)oval((n*91+sin(t+n)*17+360)%360,(n*51+t*90)%420,1.4,2.4,colors[n%3])
  c.restore()}
 
-return {draw,pick(clientX,clientY){const r=cv.getBoundingClientRect(),x=(clientX-r.left)*360/r.width,y=(clientY-r.top)*420/r.height;const a=lastPositions.map((p,i)=>({i,d:Math.hypot(p[0]-x,p[1]-(i===3?52:31)-y)})).filter(o=>o.i>=3&&lastRows[o.i]?.hp>0).sort((a,b)=>a.d-b.d)[0];return a&&a.d<73?lastIds[a.i]:null},ready:Promise.all(art.map(im=>im.decode().catch(()=>{})))};
+function fallback(v,targetId){
+ cv.width=cv.width;ctx.setTransform(cv.width/360,0,0,cv.height/420,0,0);ctx.imageSmoothingEnabled=false;
+ ctx.drawImage(bg,0,0,360,420);
+ const party=(v.members||[]).filter(m=>m.hp>0),foes=(v.enemies||[v.enemy]).filter(m=>m?.hp>0);
+ for(const [arr,x0,offset] of [[party,248,0],[foes,101,3]])arr.forEach((row,index)=>{const x=x0+(index%2)*30,y=210+Math.floor(index/2)*68+(index%2)*25;marker(offset+index,x,y,1,row);word(row.name,x,y+17,row.id===targetId?'#ffce70':'#fff',true);word(row.hp+'/'+row.maxHp,x,y+31,'#ffdfab',true)});
+}
+return {draw,fallback,pick(clientX,clientY){const r=cv.getBoundingClientRect(),x=(clientX-r.left)*360/r.width,y=(clientY-r.top)*420/r.height;const a=lastPositions.map((p,i)=>({i,d:Math.hypot(p[0]-x,p[1]-(i===3?52:31)-y)})).filter(o=>o.i>=3&&lastRows[o.i]?.hp>0).sort((a,b)=>a.d-b.d)[0];return a&&a.d<73?lastIds[a.i]:null},ready:Promise.all(art.map(im=>Promise.resolve().then(()=>im.decode?.()).catch(()=>{})))};
 }
 export function eventMode(event){if(event.type==='victory')return 8;if(event.type==='defeat')return 7;return ({negotiate:1,reposition:9,fracture:0,'bond-lantern':6,'bond-guard':6,'bond-restorative':3,strike:0,counter:0,stagger:0,ward:2,taranGuard:1,guard:1,food:3,heal:3,magic:4,special:5,team:6,surge:5,charge:4,flee:0})[event.action]??0}
 export function eventTiming(event,low=false,artType=0){const mode=eventMode(event);const total=low?180:(mode===9?1000:mode===0?[2210,2440,2540,2680,2310,2060,2280,2410][artType]||2210:[2200,2050,2250,2350,2450,3550,3850,1700,2400][mode]);return {total,impact:Math.max(50,Math.round(total*(mode===0?[.56,.62,.61,.64,.60,.51,.55,.59][artType]||.58:mode===7?0:.58)))}}

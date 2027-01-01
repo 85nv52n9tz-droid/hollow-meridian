@@ -1,0 +1,82 @@
+#game #mountBtn{position:absolute;left:88%;bottom:calc(var(--bottom) + 134px);transform:translateX(-50%);width:clamp(48px,14vw,56px);height:54px;min-height:44px;padding:1px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:10px;background:linear-gradient(#3b6a52,#183940);color:#f2e1a9;box-shadow:0 2px 7px #0a1728b0;border:1px solid #d1b37a;pointer-events:auto;z-index:3;font-weight:bold;font-size:11px}
+#game #mountBtn[aria-pressed=true]{background:linear-gradient(#6b7847,#284c36);box-shadow:inset 0 0 0 2px #e3c17b,0 2px 7px #0a1728b0}
+#game #mountBtn[hidden],#game.busy #mountBtn{display:none}
+#panel .sqTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#panel .sqTabs button{font-size:clamp(11px,3.5vw,14px);min-width:0;padding:8px 4px}
+
+#panel .sqFilters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0 12px}
+#panel .sqFilters button{min-height:44px;font:700 12px/1.25 Georgia,serif;padding:7px 3px;min-width:0;white-space:normal;background:#172b4b;border:1px solid #8193a8;color:#eee2c8}
+#panel .sqFilters button span{display:block;font:700 11px Arial,sans-serif;color:#d8c293;margin-top:4px}
+#panel .sqFilters button[aria-pressed=true]{background:#34496d;border-color:#d5b477;box-shadow:inset 0 -3px #d5b477}
+#panel .storyQuestCard{border:1px solid #cbac78;border-radius:8px;background:linear-gradient(135deg,#304d70 0%,#162a4b 48%,#101f3e 100%);padding:15px 13px 14px;margin:12px 0 16px;box-shadow:inset 0 0 0 3px #10213e80,0 4px 11px #080f2338;color:#f4e8cd}
+#panel .storyQuestMeta{display:flex;justify-content:space-between;gap:8px;align-items:center;font:700 12px/1.25 Georgia,serif;color:#eed19b;letter-spacing:.04em}
+#panel .storyQuestMeta span:last-child{border:1px solid #a78d60;border-radius:4px;padding:5px 7px;color:#fff0c9;background:#152a4a}
+#panel .storyQuestCard h3{font:700 clamp(20px,5.4vw,25px)/1.16 Georgia,serif;letter-spacing:.01em;margin:11px 0 12px;color:#fff0ca;overflow-wrap:anywhere}
+#panel .storyQuestRule{height:1px;background:#c9aa7670;margin:0 0 12px}
+#panel .storyQuestCard small{font:700 11px/1.2 Arial,sans-serif;letter-spacing:.12em;color:#e1c28e}
+#panel .storyQuestCard h4{font:700 18px/1.25 Georgia,serif;color:#fff3d7;margin:5px 0 8px}
+#panel .storyQuestCard p{font:15px/1.48 Georgia,serif;margin:0 0 10px;color:#f3eadb;overflow-wrap:anywhere}
+#panel .storyQuestPlace{font:700 12px/1.3 Georgia,serif;color:#b4d6df}
+#panel .memoryReplay{text-align:left;min-height:46px;margin:8px 0}
+@media(max-width:360px){#panel .sqTabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}#panel .sqTabs button{font-size:13px;overflow-wrap:anywhere}#panel .sqFilters button{font-size:11px;overflow-wrap:anywhere}}
+
+.questCompleteToast{position:fixed;z-index:1100;top:calc(env(safe-area-inset-top) + 62px);left:50%;transform:translateX(-50%);width:min(92vw,420px);display:grid;grid-template-columns:35px minmax(0,1fr) 44px;pointer-events:none;align-items:center;gap:9px;padding:12px 10px;background:linear-gradient(135deg,#41637b,#182d50 55%,#12223c);border:1px solid #e5c184;border-radius:9px;box-shadow:0 6px 22px #030a16b3,inset 0 0 0 3px #10213970;color:#fff0ca;font-family:Georgia,serif;animation:quest-receipt-in .24s ease-out}
+.questCompleteMark{border-radius:50%;width:33px;height:33px;display:grid;place-items:center;border:1px solid #e6cf9e;background:#2f7060;color:#fff1be;font-size:23px}
+.questCompleteToast small{display:block;font:700 10px/1.3 Arial,sans-serif;letter-spacing:.12em;color:#ebd2a0}
+.questCompleteToast strong{display:block;font:700 18px/1.25 Georgia,serif;overflow-wrap:anywhere;margin:3px 0}
+.questCompleteToast p{font:13px/1.3 Georgia,serif;margin:0;color:#d5e7c4}
+.questCompleteToast button{padding:0;width:44px;min-height:44px;pointer-events:auto;touch-action:manipulation;font-size:21px;color:#f5e0b7;background:#172841;border:1px solid #b49c72}
+@keyframes quest-receipt-in{from{opacity:.1;transform:translate(-50%,-12px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(prefers-reduced-motion:reduce){.questCompleteToast{animation:none}}
+#game #mountBtn canvas{width:34px;height:34px;image-rendering:pixelated;pointer-events:none}#game #mountBtn small{font-size:10px;line-height:1;pointer-events:none}
+
+/* Individual party experience; compact and accessible at narrow phone widths. */
+.memberXp{display:grid;gap:3px;margin-top:5px;min-width:0}.memberXp progress{width:100%;height:6px;accent-color:#e4ba73}.memberXp small{font:11px/1.3 system-ui,sans-serif;color:#c9d7e6;overflow-wrap:anywhere}
+
+#panel .socket.Rare,#panel .inspect.Rare{--metal:#6ac7ef;border-color:#77cdff}
+#panel .socket.Epic,#panel .inspect.Epic{--metal:#c48bfb;border-color:#ce9dff;box-shadow:0 0 9px #a76ef266,inset 0 0 0 1px #e4b7fa55}
+#panel .socket.Legendary,#panel .inspect.Legendary{--metal:#ffcc67;border-color:#ffc36d}
+#panel .socket.Epic{animation:rare-glimmer 3s ease-in-out infinite}
+#battle .rewards .loot-tier-rare{border:1px solid #72c4eb;background:#173d5970}
+#battle .rewards .loot-tier-epic{border:1px solid #cf97ff;background:#4d2c7585;animation:rare-glimmer 3s ease-in-out infinite}
+#battle .rewards .loot-tier-legendary{border:1px solid #ffc568;background:#70522580}
+#battle .rewards .lootBadge{display:block;font:700 10px/1.3 DM,sans-serif;letter-spacing:.05em;color:#e6d0ff;text-align:left;margin-left:42px}
+@keyframes rare-glimmer{0%,100%{box-shadow:0 0 3px #be80f655}50%{box-shadow:0 0 13px #be80f6a0}}
+@media(prefers-reduced-motion:reduce){#panel .socket.Epic,#battle .rewards .loot-tier-epic{animation:none}}
+html[data-reduced-effects=true] #panel .socket.Epic,html[data-reduced-effects=true] #battle .rewards .loot-tier-epic{animation:none}
+
+/* Fixed map-side Ride / Dismount target; the contextual Talk / Read
+   slot appears below it without moving the mount. Reserve a 54px slot
+   on the narrowest phone with an 8px gap in each direction. */
+#game.with-mount .controls .ctrlright{display:block;position:absolute;right:0;bottom:0;width:55vw;height:0;max-width:55vw;pointer-events:none}
+#game.with-mount .controls #interact,#game.with-mount .controls #sideQuestBtn{position:absolute;right:0;margin:0;max-width:55vw;min-height:44px;pointer-events:auto;white-space:normal;overflow-wrap:anywhere}
+#game.with-mount .controls #interact{bottom:0;height:54px;min-height:54px;max-height:54px;padding:5px 9px;font-size:12px;line-height:1.12}
+#game.with-mount .controls #sideQuestBtn{bottom:124px}
+#game.with-mount .controls #interact[hidden],#game.with-mount .controls #sideQuestBtn[hidden]{display:none}
+
+/* Cael's short thoughts are placed above his world sprite, not an input modal. */
+#questThought{position:absolute;z-index:3;width:max-content;max-width:min(280px,calc(100% - 20px));transform:translate(-50%,-100%);padding:8px 42px 9px 12px;border:1px solid #dbc58d;border-radius:15px;background:linear-gradient(155deg,#f9edcfeF,#e0c991f5);box-shadow:0 4px 14px #0b1b2c8a;color:#203047;font:600 14px/1.32 Georgia,serif;pointer-events:none;overflow-wrap:anywhere}
+#questThought[hidden],#game.busy #questThought{display:none}
+#questThought::before,#questThought::after{content:'';position:absolute;left:50%;transform:translateX(-50%);border:1px solid #dbc58d;border-radius:50%;background:#e4cf9bed;box-shadow:0 2px 3px #0b1b2c55}
+#questThought::after{top:calc(100% + 3px);height:9px;width:9px}
+#questThought::before{top:calc(100% + 16px);height:5px;width:5px}
+#questThought small{display:block;font:800 9px/1.2 system-ui,sans-serif;letter-spacing:.10em;color:#645128;margin-bottom:3px}
+#questThought strong{display:block;font:bold 14px/1.2 Georgia,serif;color:#30435e;margin-bottom:3px}
+#questThought p{margin:0;color:#233349}
+@media(max-width:350px){#questThought{max-width:calc(100% - 32px);font-size:13px}}
+
+/* Persistent quest thoughts have one accessible dismiss target; all other
+   parts of the bubble remain transparent to exploration input. */
+#questThought .questThoughtDismiss{position:absolute;top:0;right:0;display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:0;background:none;box-shadow:none;pointer-events:auto;touch-action:manipulation;color:#263952;cursor:pointer}
+#questThought .questThoughtDismiss span{display:grid;place-items:center;width:24px;height:24px;border:1px solid #b09a62;border-radius:50%;background:#f5e2b6;font:700 19px/1 system-ui,sans-serif}
+#questThought .questThoughtDismiss:focus-visible{outline:2px solid #30435e;outline-offset:-5px;border-radius:12px}
+
+/* Top quest, skill and guide notices wait while a dialogue/menu/film or Cael's
+   own next-step thought is visible. They remain queued and manually dismissible. */
+body:has(#game.busy) .questCompleteToast,body:has(#game[inert]) .questCompleteToast,body:has(#questThought:not([hidden])) .questCompleteToast{display:none}
+
+/* Shift the painted joystick toward the left thumb, without sacrificing its
+   original 84px transparent pointer target or changing movement sensitivity. */
+#game #joystick{transform:translate(-8px,8px)}
+#game #joystick::before{inset:13px}
+#game #joystick #knob{width:21px;height:21px}

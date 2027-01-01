@@ -13,6 +13,7 @@ import {createMoonfall,eventMode,eventTiming} from './moonfall-renderer.mjs';
 const names={negotiate:'Negotiate',fracture:'Strike plate',strike:'Attack',counter:'Counter',stagger:'Interrupted',ward:'Ward',taranGuard:'Guard',magic:'Magic',special:'Special',heal:'Heal all',food:'Item',team:'Team Strike',flee:'Flee',reposition:'Reposition',charge:'Gathering power',surge:'Surge'};
 const escape=str=>String(str??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const bar=(n,max=100,kind='hp')=>'<i class="mf-'+kind+'"><u style="width:'+Math.max(0,Math.min(100,(n||0)/Math.max(1,max)*100))+'%"></u></i>';
+const safeAppearanceURL=(...args)=>{try{return appearanceURL(...args)}catch{return null}};
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const artNames=['cael','iona','taran','glass-keeper','glass-wisp','glass-mite','road-raider','mire-sprite'];
 const fallbackArt=id=>/wisp/i.test(id)?'glass-wisp':/mite/i.test(id)?'glass-mite':/raider|stalker|duelist/i.test(id)?'road-raider':/sprite|reed/i.test(id)?'mire-sprite':'glass-keeper';
@@ -32,7 +33,7 @@ export function encounter(root,G,save,done,getSettings=()=>DEFAULT_SETTINGS){
  const r=s.victoryReceipt
  const row=(label,value,tier='')=>'<li'+(tier?' class="loot-tier-'+tier+'"':'')+'><span>'+label+'</span><b>'+escape(value)+'</b></li>'
  root.innerHTML='<section class="rewards" role="dialog" aria-modal="true" aria-labelledby="won"><div class="feast">'+
- G.partyMembers(s).map((m,i)=>'<img style="--i:'+i+'" alt="'+m.name+'" src="'+(m.id==='cael'&&appearanceURL('battle',true)||'artpack/battlers/'+m.id+'-action.png')+'">').join('')+
+ G.partyMembers(s).map((m,i)=>'<img style="--i:'+i+'" alt="'+m.name+'" src="'+(m.id==='cael'&&safeAppearanceURL('battle',true)||'artpack/battlers/'+m.id+'-action.png')+'">').join('')+
  '</div><div class="glass"><small>ENCOUNTER COMPLETE</small><h2 id="won">Victory</h2><p>'+escape(r.name)+' defeated</p><ul>'+
  (r.coins?row('Crowns','+'+r.coins):'')+
  (Array.isArray(r.members)&&r.members.length?r.members.map(m=>row(escape(m.name)+' · XP','+'+m.xp+' XP')+(m.to>m.from?row(escape(m.name)+' · Lv '+m.from+' → '+m.to,gainText(m.gains)):'')).join(''):(r.xp?row('Experience','+'+r.xp+' XP'):'')+(r.to>r.from?row('Cael · Level up',Number(r.from)+' → '+Number(r.to)):''))+
@@ -60,9 +61,13 @@ export function encounter(root,G,save,done,getSettings=()=>DEFAULT_SETTINGS){
  if(s.battle?.fatiguePenalty){const flag=document.createElement('div');flag.className='mf-fatigue';flag.setAttribute('role','status');flag.textContent='Fatigue · −'+Math.round(s.battle.fatiguePenalty*100)+'% attack · Rest at an inn';flag.style.cssText='text-align:center;color:#ffd9a1;background:#472d37;padding:3px 8px;font-size:11px;border-radius:4px';root.querySelector('.mf-order').before(flag);}
  const columns=commandSlots.length>8?5:4,stageStyle=root.querySelector('.moonfall').style;stageStyle.setProperty('--mf-cols',columns);stageStyle.setProperty('--mf-rows',Math.ceil(commandSlots.length/columns));
  canvas=root.querySelector('canvas');let factor=QUALITY[getSettings().quality]?.factor??1;canvas.width=Math.round(360*factor);canvas.height=Math.round(420*factor);
- rig=createMoonfall(canvas);pacer.reset();canvas.onclick=e=>{if(busy)return;let choice=rig.pick(e.clientX,e.clientY);if(choice){targetId=choice;panel()}};
- busy=true;panel();cancelAnimationFrame(raf);paint(performance.now());
- rig.ready.then(()=>{if(stageState!==state||!root.querySelector('.moonfall'))return;busy=false;panel()});
+ try{rig=createMoonfall(canvas)}catch(error){console.warn('Battle scene unavailable; commands remain available.',error);rig=null}
+ pacer.reset();paintFailureLogged=false;canvas.onclick=e=>{if(busy)return;let choice=rig?.pick(e.clientX,e.clientY);if(choice){targetId=choice;panel()}};
+ // Combat rules are already available; artwork download is never a command lock.
+ busy=false;panel();cancelAnimationFrame(raf);
+ // Never run the first drawing inside the input/setup path.
+ raf=requestAnimationFrame(paint);
+ Promise.resolve(rig?.ready).catch(()=>{});
  }
  function panel(){
  const stage=root.querySelector('.moonfall');if(!stage||!v)return;
@@ -79,7 +84,7 @@ export function encounter(root,G,save,done,getSettings=()=>DEFAULT_SETTINGS){
  stage.querySelector('.mf-label').innerHTML=event?(escape(event.type==='victory'?'Victory':event.type==='defeat'?'Fallen':event.type==='flee'?'Retreat':who(event.actor)+(event.partner?' & '+who(event.partner):'')+' · '+actionName(event))+'<small>'+escape(event.effects?.join(' · ')||'')+'</small>'):(escape(target?.role||'Enemy')+' · '+escape(target?.name)+'　'+(target?.hp??0)+'/'+(target?.maxHp??0)+' HP<small>'+escape([target?.stance&&target.stance!=='normal'?({surge:'Surge incoming',armour:'Armoured',exposed:'Exposed'}[target.stance]||target.stance):null,target?.armour?(target.armour.broken?'Plate broken':'Plate '+target.armour.remaining+'/'+target.armour.max):null,next?.name?'Next reply · '+next.name+(next?.stance&&next.stance!=='normal'?' · '+next.stance:''):null].filter(Boolean).join(' · ')||'Tap an enemy to aim')+'</small>');
  stage.classList.toggle('has-armour',v.enemies.some(n=>n.armour));
  stage.querySelector('.mf-targets').innerHTML=v.enemies.map(n=>'<button type="button" data-aim="'+escape(n.id)+'" class="'+(n.id===targetId?'on':'')+'" '+(busy||n.hp<=0?'disabled':'')+' aria-label="Target '+escape(n.name)+(n.armour?' · '+(n.armour.broken?'plate broken':'plate '+n.armour.remaining+' of '+n.armour.max):'')+'" aria-pressed="'+(n.id===targetId)+'">'+(['Lead','Boss'].includes(n.role)?'★ ':'')+escape(n.role||'Foe')+(next?.id===n.id?' <span class="fcNext" title="Next reply">◆</span>':'')+'<small>'+n.hp+'/'+n.maxHp+'</small>'+(n.armour?'<small class="mf-shell '+(n.armour.broken?'broken':'')+'">'+(n.armour.broken?'Broken':'Plate '+n.armour.remaining+'/'+n.armour.max)+'</small>':'')+'</button>').join('');
- stage.querySelector('.mf-party').innerHTML=v.members.map(n=>'<article class="'+(n.id===active?'on ':'')+(n.hp<=0?'down':'')+'"><img alt="" src="'+(n.id==='cael'&&appearanceURL('portrait')||'moonfall/'+escape(n.id)+'-square.png')+'"><span>'+escape(n.name)+'</span><small>'+(pos?escape(RANK_LABEL[pos.ranks[n.id]]||'Mid')+' · ':'')+n.hp+' / '+n.maxHp+' HP</small>'+bar(n.hp,n.maxHp)+'<small>Charge '+n.gauge+'/'+(n.gaugeMax||100)+'</small>'+bar(n.gauge,n.gaugeMax||100,'charge')+'</article>').join('');
+ stage.querySelector('.mf-party').innerHTML=v.members.map(n=>'<article class="'+(n.id===active?'on ':'')+(n.hp<=0?'down':'')+'"><img alt="" src="'+(n.id==='cael'&&safeAppearanceURL('portrait')||'moonfall/'+escape(n.id)+'-square.png')+'"><span>'+escape(n.name)+'</span><small>'+(pos?escape(RANK_LABEL[pos.ranks[n.id]]||'Mid')+' · ':'')+n.hp+' / '+n.maxHp+' HP</small>'+bar(n.hp,n.maxHp)+'<small>Charge '+n.gauge+'/'+(n.gaugeMax||100)+'</small>'+bar(n.gauge,n.gaugeMax||100,'charge')+'</article>').join('');
  const footer=stage.querySelector('.mf-footer'),baseFooter=(v.protectedTarget?('Traveller '+v.protectedTarget.hp+'/'+v.protectedTarget.maxHp+' · shelter '+v.protectedTarget.turns+'/'+v.protectedTarget.goal+' · '):'')+'Resonance '+v.teamGauge+'/'+(v.teamMax||100);
  const footerDetail=food?'Choose an item recipient':positionMenu?'Choose an adjacent rank. Moving consumes this turn; no charge.':event?'Action resolving':skillInfo(s,m.id)?.masteryBonus?'Honed +'+skillInfo(s,m.id).masteryBonus+' special':'';
  footer.innerHTML=escape(baseFooter)+(footerDetail?' · '+escape(footerDetail):'')+(!food&&!positionMenu&&!event?selectedTargetNote(s,v,target):'');
@@ -119,21 +124,22 @@ export function encounter(root,G,save,done,getSettings=()=>DEFAULT_SETTINGS){
  const cmd=k==='eat'?'food':k,target=k==='eat'||k==='reposition'?b.dataset.target:targetId;
  if(!G.battleAction(s,cmd,k==='eat'?G.availableFood(s,actor):null,actor,target,v.turn))return;
  busy=true;food=false;positionMenu=false;let raw=G.battleView(s),next=ownView(raw);if(!s.battle&&raw?.outcome==='victory')s.victoryReceipt=receipt(before,s,name+(v.enemies.length>1?' formation':''));
- save();
- for(const ev of raw?.lastEvents||[]){
+ try{save();for(const ev of raw?.lastEvents||[]){
  event=ev;impact=false;const n=find(ev.actor),a=artNames.indexOf(n?.art||ev.actor);clock=eventTiming(ev,low(),a>=0?a:0);start=performance.now();panel();
  await wait(clock.impact);applyEvent(ev,actor);impact=true;panel();
  await wait(clock.total-clock.impact);
- }
+ }}catch(error){console.warn('Battle animation skipped; action already saved.',error);}
  busy=false;event=null;impact=false;v=next;
  if(s.victoryReceipt){results();return}
  if(s.battle){panel();return}
  cancelAnimationFrame(raf);stageState=null;root.hidden=true;root.replaceChildren();done();
  });
+ let paintFailureLogged=false;
  function paint(now){
  if(!root.querySelector('.moonfall')||!rig||!v)return;
  const settings=getSettings();if(!pacer.due(now,settings.fps)){raf=requestAnimationFrame(paint);return}
- rig.draw(now,{v,event,animationStart:start,duration:clock?.total||2200,low:low(),targetId,impact,victory:event?.type==='victory'});
+ try{rig.draw(now,{v,event,animationStart:start,duration:clock?.total||2200,low:low(),targetId,impact,victory:event?.type==='victory'});}
+ catch(error){if(!paintFailureLogged){paintFailureLogged=true;console.warn('Battle scene drawing failed; commands remain available.',error);}try{rig.fallback?.(v,targetId)}catch{}}
  raf=requestAnimationFrame(paint)
  }
  return {show,get busy(){return busy}}
