@@ -1,0 +1,140 @@
+/* Isolated optional conversations and journal styling; current blue-gold UI. */
+#game #sideQuestBtn {position:absolute;right:1px;bottom:88px;pointer-events:auto;z-index:3;background:linear-gradient(#344669e8,#132545ef);color:#f5dda2;border:1px solid #cba973;border-radius:7px;min-height:42px;max-width:55vw;font:700 12px/1.15 Georgia,serif;padding:8px 12px;box-shadow:0 3px 8px #080b1aaa}
+.sqTabs {display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}
+.sqTabs button,.sqActions button{min-height:44px;border:1px solid #b99a65;background:linear-gradient(#33496b,#192f50);color:#efdbb5;padding:8px;font:700 14px/1.3 Georgia,serif;white-space:normal}
+.sqTabs button[aria-pressed=true]{box-shadow:inset 0 -3px #dcb97c;background:linear-gradient(#4b5e7c,#273b5a);color:#fff0cb}
+.sqIntro{font-size:12px;line-height:1.4;color:#c6c9d0;margin:9px 0}
+.sqCard{background:linear-gradient(130deg,#23395b,#122341);border:1px solid #9b855e;border-radius:6px;margin:8px 0;padding:10px;font:14px/1.46 Georgia,serif;overflow-wrap:anywhere}
+.sqCard h3{color:#f8e2b6;font-size:18px;margin:4px 0 6px}.sqCard small{display:block;color:#c9cad0;font-size:11px;margin-top:5px}
+.sqCard p{margin:4px 0}.sqStatus{font:700 10px/1.2 Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#f0d6a4}
+.sqStatus.completed{color:#aad8bb}.sqStatus.active{color:#f8dda5}.sqStatus.declined{color:#b3b8c5}
+.sqReward,.sqWait{font-size:12px;color:#a8d4be}.sqWait{color:#e9bf80}.sqObjective{font-weight:700;color:#e4c58b}.sqSpeech{color:#f1e5cf}
+.sqActions{display:grid;gap:6px;margin-top:10px}
+
+/* Wayfarer survey: same brass/ink palette as the lived campaign. */
+.wayPin{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:11px;border:1px solid #d0af70;border-radius:7px;background:linear-gradient(130deg,#2b4565,#172a43);box-shadow:inset 0 0 0 1px #e5c88d24;margin:8px 0;color:#ead9b3}
+.wayPin small,.wayIntro small{font:700 10px/1.3 Arial,sans-serif;letter-spacing:.11em;color:#d9b878}
+.wayPin h3,.wayIntro h3,.wayLedger h3{font:700 17px/1.2 Georgia,serif;color:#f4deaf;margin:4px 0}.wayPin p,.wayIntro p,.wayLedger p{color:#cad8d4;font:13px/1.4 Georgia,serif;margin:4px 0}
+.wayPin [data-questunpin]{min-width:44px;min-height:44px;align-self:start;font-size:24px;color:#f4d99c}.wayPin [data-questmap]{grid-column:1/-1;min-height:44px}
+.wayIntro{padding:10px;border-left:2px solid #cbb477;background:#162943;margin:8px 0}.wayGroup>h3{font:700 14px/1.4 Georgia,serif;color:#e3cc98;margin:13px 0 7px;display:flex;gap:6px;justify-content:space-between}.wayGroup>h3 span,.wayHere{color:#a9d6c8;font:700 11px/1.5 Arial,sans-serif;border:1px solid #79988e;border-radius:4px;padding:0 5px;background:#183640}.wayEmpty{font-size:12px;color:#a7b7bc;margin:7px 0}.wayCard.pinned{border-color:#f4ce87;box-shadow:inset 0 0 0 1px #efc47f55}.wayActions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px;margin-top:8px}.wayActions button{min-height:44px;padding:6px 4px;font-size:13px;white-space:normal}.wayRouteText{color:#c8dfd3;font-size:12px}.wayFilters{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}.wayFilters button{min-width:0;white-space:normal;min-height:44px}.wayLedger{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#152943;border:1px solid #8e7a55;border-radius:6px;margin:7px 0;padding:9px}.wayLedger div{min-width:0}.wayLedger button{flex:none;min-height:44px;max-width:95px;padding:6px;font-size:12px}
+#wayfinderHUD{position:absolute;top:calc(var(--top) + 49px);right:8px;max-width:calc(100% - 125px);z-index:2;display:flex;background:linear-gradient(135deg,#243a57f0,#14283dec);border:1px solid #ba9b64;border-radius:5px;box-shadow:0 3px 8px #091b2c88;pointer-events:auto;color:#ebd6a8;overflow:hidden}
+#wayfinderHUD button{background:none;border:0;min-width:44px;min-height:44px;padding:5px 7px;border-radius:0;color:inherit}
+#wayfinderHUD [data-pin-route]{min-width:0;text-align:left;overflow:hidden}
+#wayfinderHUD strong,#wayfinderHUD span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;font:700 11px/1.35 Arial,sans-serif}
+#wayfinderHUD span{font:10px/1.3 Arial,sans-serif;color:#c5dcd5}
+#wayfinderHUD [data-pin-dismiss]{font-size:21px;border-left:1px solid #a8915e66}
+#wayfinderHUD[hidden],#game.busy #wayfinderHUD,#frame:has(#questThought:not([hidden])) #wayfinderHUD,#frame:has(#fieldHint:not([hidden])) #wayfinderHUD,#frame:has(#fatigueWarning:not([hidden])) #wayfinderHUD{display:none!important}
+@media(max-width:350px){#wayfinderHUD{max-width:calc(100% - 116px);right:6px}.wayPin h3,.wayIntro h3,.wayLedger h3{font-size:16px}}
+
+/* The main tracker is always present in exploration. No dismiss/unpin
+   control: only the separate optional tracker can be unpinned. */
+#wayfinderStack{position:absolute;top:calc(var(--top) + 40px);right:8px;width:min(177px,calc(100% - 127px));display:flex;flex-direction:column;gap:4px;z-index:2;pointer-events:none}
+#mainStoryTracker{background:linear-gradient(135deg,#243a57f0,#14283dec);border:1px solid #d4b279;border-radius:5px;box-shadow:0 3px 8px #091b2c88;padding:6px 8px;color:#ebd6a8;pointer-events:none;overflow-wrap:anywhere}
+#mainStoryTracker small{display:block;font:700 9px/1.25 Arial,sans-serif;letter-spacing:.06em;color:#efcc85}
+#mainStoryTracker strong{display:block;font:700 12px/1.25 Georgia,serif;color:#f9e4b5;margin:2px 0}
+#mainStoryTracker [data-main-route]{display:block;width:100%;padding:0;min-height:44px;background:none;border:0;border-radius:0;text-align:left;pointer-events:auto;color:inherit;white-space:normal}#mainStoryTracker [data-main-route]:disabled{opacity:1;pointer-events:none}#mainStoryTracker span{display:block;font:11px/1.3 Arial,sans-serif;color:#ebdfc7;margin:0}
+/* Center the optional card immediately above the entire action-control
+   row, rather than covering the joystick or contextual right action. */
+#frame #wayfinderHUD{top:auto;right:auto;left:50%;bottom:calc(var(--bottom) + 162px);transform:translateX(-50%);width:min(214px,calc(100% - 30px));max-width:none;pointer-events:auto}
+#frame #wayfinderHUD [data-pin-route]{flex:1}
+#game:has(#sideQuestBtn:not([hidden])) #frame #wayfinderHUD{bottom:calc(var(--bottom) + 213px)}
+#game:not(.busy) #frame #wayfinderHUD:not([hidden]){display:flex!important}
+#game.busy #frame #wayfinderHUD,#frame #wayfinderHUD[hidden]{display:none!important}
+@media(max-width:350px){#frame #wayfinderHUD{width:min(194px,calc(100% - 22px));bottom:calc(var(--bottom) + 162px)}}
+@media(max-width:350px){#wayfinderStack{right:6px;width:min(159px,calc(100% - 119px));top:calc(var(--top) + 39px)}#mainStoryTracker{padding:5px 6px}#mainStoryTracker span{font-size:10px}}
+/* Field notices still have room along the opposite side; fatigue and
+   dialogue overlays retain their established priority. */
+#frame:has(#mainStoryTracker) #fieldHint{max-width:calc(100% - 198px);left:8px}
+@media(max-width:350px){#frame:has(#mainStoryTracker) #fieldHint{max-width:calc(100% - 178px);left:6px}}
+#mainStoryTracker .mainDestination{margin-top:3px;color:#c8dfd3}
+#mainStoryTracker .mainDestination[hidden]{display:none}
+#game.with-mount:has(#sideQuestBtn:not([hidden])) #frame #wayfinderHUD{bottom:calc(var(--bottom) + 247px)}
+@media(max-width:350px){#frame #wayfinderHUD{width:min(188px,calc(100% - 22px))}}
+/* Three aligned top anchors: clock left, area centered, main quest right.
+   Wrap the objective within its right column instead of stretching into
+   the centered location or moving the clock. */
+#wayfinderStack{top:var(--top);right:6px;width:min(112px,32vw)}
+#mainStoryTracker{padding:5px 6px}
+#mainStoryTracker small{font-size:9px;line-height:1.25;letter-spacing:.015em}
+#mainStoryTracker strong{font-size:11px;line-height:1.22}
+#mainStoryTracker span{font-size:10px;line-height:1.25}
+#frame:has(#mainStoryTracker) #fieldHint{max-width:calc(100% - 128px);left:7px}
+@media(max-width:350px){#wayfinderStack{top:var(--top);right:6px;width:min(104px,32vw)}#mainStoryTracker{padding:5px}#mainStoryTracker span{font-size:10px}}
+
+/* Journal Directory — a restrained, brass-bound notebook, separate from
+   the world HUD. Every target is touch-sized; navigation labels never wrap. */
+#overlay #panel:has(.journalShell){padding:0;width:min(100%,440px);height:min(775px,calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));max-height:none;overflow:hidden;background:linear-gradient(158deg,#1c3659,#112746 48%,#0c203e);border-color:#d8b675}
+#panelBody:has(.journalShell){height:100%;min-height:0}
+.journalShell{height:100%;min-height:0;display:flex;flex-direction:column;color:#eadcbf;font:13px/1.4 Arial,sans-serif}
+.journalHeader{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;padding:12px 12px 10px;background:linear-gradient(135deg,#2a4a73,#162b4e);border-bottom:1px solid #d2ab6e;box-shadow:inset 0 1px 0 #e8ce9433;flex:none}
+.journalTitle .subtitle{font:700 8px/1.2 Arial,sans-serif;color:#dabc83;letter-spacing:.09em;white-space:nowrap}
+#panel .journalTitle #panelTitle{font:700 24px/1.12 Eczar,Georgia,serif!important;letter-spacing:.02em;margin:3px 0 0;color:#f8e5b6}
+#panel .journalHeader .journalSettings{display:flex;gap:4px;align-items:center;margin:0}
+#panel .journalHeader .journalSettings button{min-height:44px;height:44px;flex:none;padding:0 7px;border:1px solid #c3a16e;background:linear-gradient(#29466b,#172c4c);box-shadow:inset 0 1px 0 #e8d4a833;border-radius:5px;color:#f3e2bd;font:700 11px/1 Arial,sans-serif!important;white-space:nowrap;display:grid;place-items:center}
+#panel .journalHeader .journalSettings button.close{width:44px;padding:0;float:none;font-size:22px;background:#10233f;border-color:#bfa16e}
+#panel .journalHeader .journalSettings button.close .sigil{display:block;width:19px;height:19px;margin:0}
+.journalBody{min-height:0;flex:1;overflow-y:auto;overflow-x:hidden;padding:0 11px 12px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c1a875 #142b4d}
+#panel .journalShell .journalTabs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;position:sticky;top:0;z-index:3;padding:9px 0 7px;margin:0;background:#142a49;border-bottom:1px solid #7393a433;box-shadow:0 3px 5px #07172f66}
+#panel .journalShell .journalTabs button{min-width:0;width:100%;height:44px;min-height:44px;padding:0 2px;white-space:nowrap;display:grid;place-items:center;border:1px solid #65829a66;border-radius:5px;font:700 12px/1 Arial,sans-serif!important;letter-spacing:0;background:#132845;color:#b9cee0;box-shadow:none}
+#panel .journalShell .journalTabs button[aria-pressed=true]{color:#fff0c7;background:linear-gradient(#385477,#1b3b60);border-color:#e0c083;box-shadow:inset 0 -3px #dcb878}
+#panel .journalShell button .sigil{display:none}#panel .journalShell .journalHeader button.close .sigil{display:block}
+#panel .journalShell .storyQuestCard{padding:12px 12px 11px;margin:10px 0;background:linear-gradient(135deg,#2e4a70,#152e52 60%,#102746);border-color:#d7b878;box-shadow:inset 0 0 0 1px #e6c48226}
+#panel .journalShell .storyQuestCard h3{font:700 20px/1.22 Eczar,Georgia,serif;margin:7px 0;color:#ffe5b2}#panel .journalShell .storyQuestCard h4{font:700 16px/1.2 Georgia,serif;margin:5px 0;color:#fff0ce}#panel .journalShell .storyQuestCard p{font:14px/1.45 Arial,sans-serif;color:#e6edf3}#panel .journalShell .storyQuestCard .storyQuestPlace{font-size:12px;padding:6px 8px;background:#0f2946;color:#c7e0d9}
+#panel .journalShell .storyQuestMeta{font:700 10px/1.2 Arial,sans-serif}#panel .journalShell .storyQuestRule{margin:7px 0}
+#panel .journalShell .journalPin{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px;margin:9px 0;background:#142d4b;border:1px solid #c6ab76;border-left:3px solid #d9b875;border-radius:5px;box-shadow:none}
+#panel .journalShell .journalPinInfo{min-width:0;flex:1}#panel .journalShell .journalPin small{font:700 9px/1.2 Arial,sans-serif;color:#dcbf87;letter-spacing:.09em}
+#panel .journalShell .journalPin h3{font:700 15px/1.25 Georgia,serif;color:#ffe3a8;margin:4px 0}#panel .journalShell .journalPin p{font:12px/1.35 Arial,sans-serif;color:#bfdbd6;margin:0;overflow-wrap:anywhere}
+#panel .journalShell .journalPinActions{display:flex;gap:4px;flex:none}#panel .journalShell .journalPinActions button{width:44px;height:44px;min-height:44px;padding:0;border:1px solid #bfa16e;background:linear-gradient(#2c466a,#153458);border-radius:4px;color:#f7e0ad;font:700 11px/1 Arial,sans-serif}
+#panel .journalShell .journalPinActions [data-questunpin]{font-size:22px;background:#192d44}
+#panel .journalShell .journalPin.emptyPin{justify-content:flex-start;border:1px solid #6f8fa84d;background:#102641;padding:8px 9px;gap:7px}
+#panel .journalShell .journalPin.emptyPin p{font-size:12px;color:#d8e2e8}#panel .journalShell .journalPin.emptyPin p span{color:#abc3d1}#panel .journalShell .pinEmptyMark{font-size:17px;color:#bfa16e}
+.journalSectionHeading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:14px 0 7px;border-bottom:1px solid #7b98ab55;padding-bottom:5px}
+.journalSectionHeading h3{font:700 17px/1.25 Eczar,Georgia,serif;margin:0;color:#ffe7b6}
+.journalSectionHeading>span{font:11px/1.2 Arial,sans-serif;color:#a9c4d5;text-align:right}
+#panel .journalShell .sqFilters{display:flex;gap:4px;margin:7px 0;align-items:center}
+#panel .journalShell .sqFilters button{min-width:0;flex:1;white-space:nowrap;min-height:44px;border-radius:4px;border:1px solid #6887a470;background:#142c4c;font:700 11px/1 Arial,sans-serif;padding:0 3px;color:#c6d8e6}
+#panel .journalShell .sqFilters.wayFilters{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))}
+#panel .journalShell .sqFilters button span{font-size:10px;display:inline;color:#b7d3cf}
+#panel .journalShell .sqFilters button[aria-pressed=true]{background:linear-gradient(#35557c,#244463);border-color:#d6b77e;color:#ffebc4;box-shadow:inset 0 -2px #e5c084}
+#panel .journalShell .wayGroup>h3{display:flex;align-items:center;gap:7px;font:700 14px/1.3 Georgia,serif;margin:13px 0 6px;color:#f4dbad;padding:5px 0;border-bottom:1px solid #6384a049}
+#panel .journalShell .wayGroup>h3 b{font:700 14px/1 Georgia,serif;color:#eacb94}
+#panel .journalShell .wayGroup>h3 small{font:11px/1.2 Arial,sans-serif;color:#a8c1d0;flex:1}#panel .journalShell .wayGroup>h3 span{font:700 10px/1.5 Arial,sans-serif;border:1px solid #698b8c77;color:#b4d6cd;background:#163447;padding:0 5px}
+#panel .journalShell .wayEmpty{font:12px/1.3 Arial,sans-serif;color:#9eb6c8;padding:0 2px;margin:7px 0}
+#panel .journalShell .wayCard{background:linear-gradient(135deg,#203f63,#152c4e);padding:10px;margin:6px 0;border:1px solid #7898b070;border-radius:6px;color:#e6edf3;box-shadow:none}
+#panel .journalShell .wayCard.pinned{border-color:#e1be7f;box-shadow:inset 2px 0 #d6b36f}
+.journalQuestHead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+#panel .journalShell .journalQuestHead h3{font:700 16px/1.25 Georgia,serif;color:#f8ddb0;margin:0;min-width:0}
+#panel .journalShell .journalQuestHead .sqStatus{font:700 9px/1.1 Arial,sans-serif;letter-spacing:.04em;background:#103046;border:1px solid #769a9b8c;padding:4px 5px;border-radius:4px;white-space:nowrap;flex:none;color:#bbd8d1}
+#panel .journalShell .journalQuestHead .sqStatus.active{color:#f7d99f;border-color:#c9ad74;background:#3c3c37}#panel .journalShell .journalQuestHead .sqStatus.completed{color:#b6e2c4}
+#panel .journalShell .wayCard p{font:13px/1.35 Arial,sans-serif;margin:6px 0;color:#e1e8ef}
+#panel .journalShell .wayCard small{display:block;font:11px/1.25 Arial,sans-serif;color:#a8c3d4;margin:4px 0}
+#panel .journalShell .journalQuestFoot{display:flex;justify-content:space-between;gap:6px;align-items:center;border-top:1px solid #7393a444;padding-top:5px;margin-top:5px}
+#panel .journalShell .wayCard .wayRouteText{font:11px/1.35 Arial,sans-serif;margin:0;overflow-wrap:anywhere;color:#bcddd0}
+#panel .journalShell .wayActions{display:flex;gap:4px;margin:0;flex:none}
+#panel .journalShell .wayActions button{min-width:44px;min-height:44px;padding:0 6px;white-space:nowrap;background:linear-gradient(#29476f,#193656);border:1px solid #a68d63;border-radius:4px;color:#e8d7b0;font:700 11px/1 Arial,sans-serif}
+#panel .journalShell .wayActions button:disabled{color:#d5c89e;opacity:.75;background:#28445d}
+#panel .journalShell .wayLedger{padding:9px;margin:6px 0;background:#172f51;border-color:#7895ae66;border-radius:5px}
+#panel .journalShell .wayLedger h3{font:700 15px/1.25 Georgia,serif;margin:0;color:#f8ddb0;overflow-wrap:anywhere}
+#panel .journalShell .wayLedger p{font:11px/1.35 Arial,sans-serif;color:#b2cbd8;margin:3px 0 0}
+#panel .journalShell .wayLedger button{width:50px;min-height:44px;padding:0 4px;font:700 11px/1 Arial,sans-serif}
+#panel .journalShell .memoryReplay{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:10px;min-height:44px;margin:6px 0;font:700 15px/1.25 Georgia,serif!important;white-space:normal;text-align:left;border:1px solid #b69a67;border-radius:5px;background:linear-gradient(#263f62,#183252);color:#f5dfb3}
+#panel .journalShell .memoryReplay small{flex:none;font:700 10px/1 Arial,sans-serif;color:#b9d0c8}
+#panel .journalShell .journalDetails{margin:9px 0;border:1px solid #7897b16b;border-radius:5px;background:#142c4d}
+#panel .journalShell .journalDetails summary{min-height:44px;padding:12px;font:700 14px/1.3 Georgia,serif;color:#f8deb1;cursor:pointer}
+#panel .journalShell .journalDetails>p,#panel .journalShell .journalDetails>ol,#panel .journalShell .journalDetails>button,#panel .journalShell .journalDetails>div{margin:8px}
+#panel .journalShell .journalDetails .journalList{padding-left:18px}
+#panel .journalShell .journalDetails .journalList li{font-size:12px;padding:6px 7px;margin:4px 0}
+@media(max-width:350px){
+ .journalHeader{padding:9px 8px;gap:4px}
+ .journalTitle .subtitle{font-size:7px;letter-spacing:.06em}
+ #panel .journalTitle #panelTitle{font-size:21px!important}
+ #panel .journalHeader .journalSettings button{font-size:10px!important;padding:0 5px}
+ #panel .journalHeader .journalSettings button.close{width:44px}
+ .journalBody{padding:0 8px 10px}
+ #panel .journalShell .journalTabs button{font-size:10px!important;letter-spacing:0}
+ #panel .journalShell .journalTabs{gap:3px}
+ #panel .journalShell .sqFilters button{font-size:10px}
+ #panel .journalShell .journalPin h3{font-size:14px}
+ #panel .journalShell .journalQuestHead h3{font-size:15px}
+ #panel .journalShell .wayCard{padding:9px}
+}

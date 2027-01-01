@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#100e18"><title>Hollow Meridian — The Ninth Bell</title><link rel="stylesheet" href="style.css"></head>
+<body><main id="game">
+<header><div><span class="kicker">MERIDIAN · LOST ARCHIVES</span><h1>HOLLOW MERIDIAN</h1></div><button id="menuBtn" aria-label="Game menu" class="smallIcon">☰</button></header>
+<section id="character"><div class="portrait"><canvas id="portrait" width="32" height="32" aria-label="Cartographer portrait"></canvas></div><div class="bars"><div class="heroName">The Cartographer <span id="level">LV 1</span></div><div class="bar hp"><div id="hpFill"></div><label id="hpText"></label></div><div class="bar mp"><div id="mpFill"></div><label id="mpText"></label></div></div><div class="currency"><span>⚉</span><b id="gold">0</b><small>crowns</small></div></section>
+<section id="zone"><div><span class="kicker" id="chapter">CHAPTER I</span><h2 id="floorName">The Undertunnels</h2></div><button id="mapBtn" aria-label="Toggle map zoom">MAP</button></section>
+<div id="dungeonFrame"><canvas id="dungeon" width="208" height="176" aria-label="Dungeon exploration map: tap illuminated tiles to move and enemy tiles to attack" tabindex="0"></canvas><span id="turn"></span><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div></div>
+<section class="quest"><span class="questIcon">◇</span><div><span class="kicker">CURRENT OBJECTIVE</span><b id="objective"></b></div><button id="journalBtn">Journal</button></section>
+<section id="log" aria-live="polite"></section>
+<div id="controls"><div class="dpad" aria-label="Move and wait"><button class="up" data-dir="0,-1" aria-label="Move north">▲</button><button class="left" data-dir="-1,0" aria-label="Move west">◀</button><button class="wait" data-act="guard" aria-label="Guard and wait">⬡</button><button class="right" data-dir="1,0" aria-label="Move east">▶</button><button class="down" data-dir="0,1" aria-label="Move south">▼</button></div><div class="actions"><button id="skillBtn" data-act="skill"><span>✦</span><strong>BURST</strong><small>3 Focus · range 3</small></button><button id="drinkBtn"><span>✚</span><strong>TINCTURE</strong><small id="tonicCount">×2</small></button></div></div>
+<footer><button id="inventoryBtn"><span>▣</span>Inventory <small id="bagCount"></small></button><button id="equipBtn"><span>⚔</span>Equipment</button><button id="helpBtn"><span>?</span>Help</button></footer>
+<p class="bottom">Autosave • Prototype 0.1 • Original story & pixel art</p>
+</main>
+<div id="overlay" hidden><section id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle"><div id="panelBody"></div></section></div>
+<script type="module" src="app.mjs"></script>
+</body></html>

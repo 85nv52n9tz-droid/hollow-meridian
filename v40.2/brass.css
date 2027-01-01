@@ -1,0 +1,165 @@
+@font-face{font-family:Eczar;src:url(fonts/Eczar_700Bold.woff);font-weight:700;font-display:swap}
+@font-face{font-family:DM;src:url(fonts/DMSans_400Regular.woff);font-weight:400;font-display:swap}
+@font-face{font-family:DM;src:url(fonts/DMSans_700Bold.woff);font-weight:700;font-display:swap}
+:root{--deep:#0b142c;--foil:#dfb970;--thin:#80684b;--glint:#ffe5a5;--sea:#91e9d7;--lacquer:linear-gradient(130deg,#294c77,#172f58 44%,#101b38 95%);--rim:inset 0 0 0 2px #10142a,inset 0 0 0 3px #b08b514f,inset 0 6px 5px #accaff29,0 2px 4px #04081d88}
+#game,#game *,#overlay,#overlay *{font-family:DM,sans-serif!important;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#game button,#panel button,#panel a{touch-action:manipulation;cursor:pointer}
+#game #joystick,#game #world{touch-action:none}
+#game button:focus-visible,#panel button:focus-visible{outline:2px solid var(--sea);outline-offset:1px}
+#game #speaker,#game .console [role=status],#game .foe strong,#panel h2,#panel strong,#panel .roster button,#panel .menuRow b,#panel .world-grid b,#panel .bigButton,#game #sceneBadge{font-family:Eczar,serif!important;font-weight:700;letter-spacing:.015em}
+.sigil{display:inline-block;vertical-align:middle;flex:none;height:19px;width:19px;margin-right:5px;filter:drop-shadow(0 1px 1px #050924);pointer-events:none}
+#game :is(#menuBtn,#partyBtn,#bagBtn,#equipBtn,#journalBtn,#worldMap,#interact),#panel :is(.bigButton,.close,.ops button,#confirmReset),#game #choices button,#battle .commands button{
+ background:radial-gradient(ellipse at top,#39577c88,transparent 68%),linear-gradient(#203e61,#101f40 54%,#0b1530);
+ color:#ffebbc;border:1px solid var(--foil);border-radius:6px;box-shadow:var(--rim);font-weight:700;min-height:44px
+}
+#game :is(#partyBtn,#bagBtn,#equipBtn,#journalBtn,#worldMap){width:clamp(52px,15vw,62px);height:57px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transform:translateX(-50%);right:auto;border-radius:16px 16px 7px 7px}
+#game #journalBtn{left:12%}#game #bagBtn{left:31%}#game #equipBtn{left:50%}#game #partyBtn{left:69%}#game #worldMap{left:88%}
+#game.busy #journalBtn,#game.busy #worldMap{display:none}
+#game :is(footer,#journalBtn,#worldMap,#menuBtn) .sigil{width:26px;height:26px;margin:0}
+#game :is(footer,#journalBtn,#worldMap) small{font:700 11px/1 DM;letter-spacing:.02em}
+#game #menuBtn{border-radius:50%}
+#game .controls{bottom:calc(var(--bottom) + 72px)}
+#game #interact{max-width:55vw;line-height:1.1;height:auto;padding:7px 12px}
+#game #joystick{box-shadow:0 0 0 3px #10182895,inset 0 0 0 4px #c9aa7133;background:radial-gradient(#12253aaa,#142b51bb);border:1px solid var(--foil)}
+#game #knob{background:radial-gradient(ellipse at 40% 30%,#6aa9a7,#1f4f68 60%,#13213b);border:2px solid #edd198}
+#game .topOverlay{align-items:start}
+#game .topOverlay span{padding:6px 10px 4px;color:var(--glint);border:1px solid var(--thin);background:#0b182de8;box-shadow:var(--rim);border-radius:5px;font-size:13px;line-height:1.15}
+#game #sceneBadge{font-size:15px}
+#dialog .dialogContent,#overlay #panel,#battle .console,#battle .foe{background:radial-gradient(ellipse at 10% 0,#4376b440,transparent 65%),var(--lacquer);border:2px solid var(--foil);box-shadow:var(--rim),0 0 0 2px #050917;border-radius:8px;color:#f7f4e8}
+#dialog .dialogContent{flex:1}
+#game #speaker{font-size:17px;letter-spacing:.07em}
+#game #line{font-size:clamp(15px,4vw,17px);font-weight:400;line-height:1.36}
+#game #advance{min-height:44px;padding:0 10px;color:var(--glint);margin-left:auto;font-size:14px}
+#game #choices button{padding:8px 10px}
+#overlay #panel{padding:19px}
+#overlay #panel:has(.kit){padding:0}
+#panel .close{padding:6px 12px}
+#panel h2,#panel b,#panel strong{color:#ffe1a1}
+#panel .tip,#panel .menuRow,#panel .world-grid>div,#panel .journalList li{background:#0a1737ac;border:1px solid #8bacc14a;border-radius:5px;line-height:1.38;padding:9px}
+#panel p,#panel li,#panel .tip{font-size:14px;line-height:1.4;color:#e2edf5}
+#panel .bigButton{font-size:17px;line-height:1.3;padding:12px;margin:7px 0}
+#panel .kit{--slot:clamp(44px,min(16vw,7.25dvh),64px);--gear:clamp(44px,6.6dvh,56px);--gap:5px;padding:0 12px 10px}
+#panel .kit header{margin:0 -12px 2px;padding:0 11px;background:linear-gradient(105deg,#29496c,#0c1933);border-bottom:1px solid #c39f62;height:46px}
+#panel .kit #panelTitle{font-size:23px;padding-top:4px}
+#panel .kit #panelTitle:before{content:'';display:inline-block;width:9px;height:9px;transform:rotate(45deg);background:var(--sea);border:2px double #e3ba73;box-shadow:0 0 8px #7efafe66;margin:0 9px 3px 3px}
+#panel .kit #closePanel{width:44px;height:44px;display:grid;place-items:center}
+#panel .kit #closePanel .sigil{width:22px;height:22px;margin:0}
+#panel .kit nav button{border:1px solid #90b9d02e;min-height:44px;border-radius:4px;background:#0c173678}
+#panel .kit nav button[aria-pressed=true]{color:var(--glint);border-color:#dcb678;background:linear-gradient(#335973,#244261);box-shadow:var(--rim)}
+#panel .kit .roster button{font-size:16px;padding:4px 0 0}
+#panel .kit .loadout{display:grid;grid-template-columns:20% 60% 20%;gap:0;margin:6px 0 0;padding:0;border:0}
+.rack{display:grid;gap:5px;justify-items:center}
+.rack>div{display:grid;justify-items:center;gap:1px}
+.rack .socket{width:var(--gear);height:var(--gear)}
+.rack .vacant .sigil{opacity:.44;margin:0;width:60%;height:60%}
+#panel .rack small{font-size:11px;line-height:13px;color:#e7d5ad;letter-spacing:.01em;margin:0}
+.effigy{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:space-between;align-self:stretch;min-width:0;padding:4px 0}
+.effigy:before,.effigy:after{content:'';position:absolute;z-index:-1;top:49%;left:50%;width:min(87%,18dvh);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px solid #cbaf7266;box-shadow:0 0 0 4px #0b153966,0 0 0 5px #cbaf7240;background:repeating-conic-gradient(#ffc67870 0 1deg,transparent 1deg 15deg);mask:radial-gradient(circle,transparent 63%,black 64%)}
+.effigy:after{border:none;mask:none;background:radial-gradient(#4c92aa66,#4a75a427 62%,transparent 63%);box-shadow:none}
+.effigy img{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);width:115%;height:76%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 4px 2px #080d21)}
+#panel .effigy strong{font-size:18px}
+#panel .effigy b{margin-top:auto;position:relative;color:#a3f5d5;font-size:12px;text-shadow:1px 1px #111}
+.effigy .life{width:74%;position:relative}
+.abilities,.bagLine{display:flex;justify-content:space-between;align-items:center}
+.abilities{margin-top:6px;border-block:1px solid #9c895e88;background:#09153199;padding:6px;color:#bcd6e5;font-weight:700;font-size:12px}
+.abilities b{font-size:14px}
+#panel .bagLine button{min-height:44px;color:#c9f6ef;background:none;border:none;padding:3px 5px}
+#panel .kit .categories{gap:3px!important;margin-bottom:8px}
+#panel .kit .categories button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px}
+.categories .sigil{margin:0;width:17px;height:17px}
+#panel .kit .sockets{max-height:calc(var(--slot)*2 + 14px)}
+#panel .kit .inspect{margin:8px 0 0;border-color:var(--foil);padding-top:7px}
+#panel .inspect p{margin:4px 0 7px;font-size:13px}
+#panel .inspect .ops button{padding:5px;font-size:14px}
+#panel .inspect .ops button:first-child{background:linear-gradient(#326d75,#164359)}
+#battle .commands button{display:flex;align-items:center;justify-content:center;font-size:14px;padding:2px}
+#battle .commands button:disabled{opacity:.58}
+#battle .commands button[data-key=team]:enabled{background:linear-gradient(#a25d37,#593055);color:#fff1b5}
+#battle .foe strong{font-size:17px}
+#battle .console [role=status]{line-height:1.2;font-size:20px}
+#battle .fighters .current{background:linear-gradient(#87613788,#372e3b);border-color:var(--foil)}
+#battle .combatHint{color:#cde5ff;line-height:1.25;min-height:17px}
+#game button:enabled:active,#panel button:enabled:active{filter:brightness(1.35)}
+@media(max-height:690px),(max-width:350px){
+ #panel .kit{padding-inline:8px;--gap:4px}
+ #panel .kit header{margin-inline:-8px}
+ #panel .kit .loadout{margin-top:4px}
+ .rack{gap:2px}
+ #panel .rack small{font-size:10px}
+ .abilities{padding:3px 6px}
+ #panel .kit .categories button{font-size:11px}
+ #battle .commands button{font-size:12px}
+ #battle .sigil{width:15px;height:15px;margin-right:3px}
+ #game #partyBadge{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){#game *,#overlay *{transition:none!important;animation:none!important}}
+:root{--lacquer:linear-gradient(130deg,#2d55af,#142f82 44%,#0a1644 95%)}
+#panel .kit header{background:linear-gradient(105deg,#2956af,#10225d)}
+#game #battle{background:transparent}
+.duel{background:#0a1028}
+.shutters{position:absolute;inset:0;display:grid;pointer-events:none}
+.shutters div{background:linear-gradient(90deg,#070e25,#22469a 72%,#6fc6d0 94%,#ffe09c 99%);transform-origin:left}
+.shutters div:nth-child(even){transform-origin:right;background:linear-gradient(-90deg,#070e25,#22469a 72%,#6fc6d0 94%,#ffe09c 99%)}
+.rewards{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;background:radial-gradient(ellipse at 50% 31%,#445f96,#10265b 31%,#060d24 74%)}
+.feast{display:flex;align-items:end;justify-content:center;width:min(100%,420px);padding-bottom:7px;border-bottom:2px solid #dcb97d}
+.feast img{width:40%;margin:0 -4%;image-rendering:pixelated;animation:cheer 1.4s calc(var(--i)*.15s) ease-in-out infinite;filter:drop-shadow(0 5px 3px #060d25)}
+@keyframes cheer{0%,35%,100%{transform:translateY(0)}17%{transform:translateY(-9px)}}
+#battle .rewards .glass{width:min(100%,420px);text-align:center;border-color:var(--foil);background:var(--lacquer);padding:18px;max-height:none}
+#battle .rewards h2{font:700 40px/1.2 Eczar!important;color:var(--glint);margin:6px 0 0}
+.rewards small{letter-spacing:.2em;color:var(--sea)}
+#battle .rewards p{margin:0;color:#ffefc7;font-size:16px}
+.rewards ul{padding:0;background:#09184088;border-block:1px solid #bea36499}
+.rewards li{padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.rewards b{color:var(--glint)}
+.rewards canvas{width:34px;height:34px;vertical-align:middle;margin-right:8px;image-rendering:pixelated}
+.rewards button{min-height:48px;background:linear-gradient(#2a6594,#102654);color:#ffebbc;border:1px solid var(--foil);box-shadow:var(--rim);width:100%;font-weight:700}
+/* Final phone and motion safeguards: keep battle controls available at the smallest supported viewport. */
+#game #battle .console{flex-shrink:0}
+#game #battle .foe{flex-shrink:0}
+#battle .field{overflow:hidden}
+#battle .commands button:disabled{cursor:not-allowed;opacity:.48}
+#panel .kit .roster button,#panel .kit .categories button{touch-action:manipulation}
+@media(max-width:350px){
+ #battle .fighters>div{min-width:0;overflow-wrap:anywhere}
+ #battle .fighters img{width:25px;margin-right:3px}
+ #battle .commands{gap:4px}
+ #battle .console{padding:6px}
+}
+@media(prefers-reduced-motion:reduce){#battle .feast img{animation:none!important}}
+/* Azure's old horizontal loadout assigned every cell a single socket width.
+   The new paper doll is a three-column grid, so restore the full column widths. */
+#panel .kit .loadout>div:not(.bagCount){width:100%;min-width:0}
+#panel .kit .effigy{width:100%;min-width:0}
+#panel .kit .effigy strong{white-space:nowrap;text-align:center}
+#panel .kit .effigy img{width:100%;height:80%}
+#panel .kit .effigy .life{max-width:125px}
+#panel .kit .roster button{min-height:44px}
+@media(max-width:350px){#panel .kit .effigy strong{font-size:16px}}
+@media(min-width:360px) and (min-height:740px){#overlay #panel:has(.kit){height:min(795px,calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}}
+@media(max-height:690px){
+ #battle .rewards{padding:8px;justify-content:center}
+ #battle .rewards .glass{padding:10px 12px}
+ #battle .rewards h2{font-size:32px!important;margin:3px 0 0}
+ #battle .rewards p{font-size:14px}
+ #battle .rewards ul{margin:8px 0}
+ #battle .rewards li{padding:5px 7px;font-size:13px;min-height:28px}
+ #battle .rewards canvas{width:27px;height:27px;margin-right:5px}
+ #battle .feast img{width:32%;margin:0 -2%}
+ #battle .rewards button{min-height:44px}
+}
+
+/* Flat cloisonne relief: no added geometry, labels or layout changes. */
+.sigil.sigil-relief{filter:drop-shadow(0 1px 0 #03091e) drop-shadow(0 0 1.2px #ecc57a33)}
+#panel .rack .vacant .sigil.sigil-relief{opacity:.55}
+
+/* Same 84px transparent input button; only its painted face is reduced. */
+#game #joystick{background:transparent;box-shadow:none;border-color:transparent}
+#game #joystick::before{content:'';position:absolute;inset:8px;pointer-events:none;border-radius:50%;border:1px solid var(--foil);background:radial-gradient(#12253aaa,#142b51bb);box-shadow:0 0 0 2px #10182895,inset 0 0 0 3px #c9aa7133}
+#game #joystick #knob{width:25px;height:25px}
+
+/* Tactical forecast and a clear suggested action, without a new panel. */
+#battle .combatHint[data-stance=surge]{color:#ffbf9f;font-weight:700}
+#battle .combatHint[data-stance=armour]{color:#ffdda0;font-weight:700}
+#battle .combatHint[data-stance=exposed]{color:#83f1d8;font-weight:700}
+#battle .commands button[data-recommended=true]:enabled{border-color:#ffdb80;color:#fff1bc;box-shadow:inset 0 0 0 1px #e9b96377,0 0 10px #f4be5140;background:linear-gradient(#375c8d,#3b315c)}
+#battle .shutters{overflow:hidden}

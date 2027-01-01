@@ -1,0 +1,29 @@
+{
+  "id": "../",
+  "name": "Hollow Meridian — The Ninth Bell",
+  "short_name": "Hollow Meridian",
+  "description": "Hollow Meridian: The Ninth Bell. A fantasy role-playing adventure.",
+  "start_url": "../",
+  "scope": "../",
+  "display": "standalone",
+  "display_override": [
+    "standalone"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#101b30",
+  "theme_color": "#101b30",
+  "icons": [
+    {
+      "src": "pwa-icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "pwa-icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
