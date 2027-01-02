@@ -1,0 +1,246 @@
+{
+  "portraits": {
+    "cael": {
+      "bust": "portraits/cael.png",
+      "square": "portraits/cael-square.png"
+    },
+    "iona": {
+      "bust": "portraits/iona.png",
+      "square": "portraits/iona-square.png"
+    },
+    "taran": {
+      "bust": "portraits/taran.png",
+      "square": "portraits/taran-square.png"
+    },
+    "nessa": {
+      "bust": "portraits/nessa.png",
+      "square": "portraits/nessa-square.png"
+    },
+    "elen": {
+      "bust": "portraits/elen.png",
+      "square": "portraits/elen-square.png"
+    }
+  },
+  "items": {
+    "Traveler’s blade": "items/traveler-blade.png",
+    "Surveyor’s coat": "items/surveyor-coat.png",
+    "Archivist charm": "items/archivist-charm.png",
+    "Honey bun": "items/honey-bun.png",
+    "River glass": "items/river-glass.png",
+    "Charcoal map": "items/charcoal-map.png",
+    "Archive passage slip": "items/archive-passage-slip.png",
+    "Mira’s note": "items/mira-note.png",
+    "Wayfinder compass": "items/wayfinder-compass.png",
+    "Ferry knife": "items/ferry-knife.png",
+    "Reedguard coat": "items/reedguard-coat.png",
+    "Reedwoven band": "items/reedwoven-band.png",
+    "Riverwarden blade": "items/riverwarden-blade.png",
+    "River tonic": "items/river-tonic.png",
+    "Floodgate crank": "items/floodgate-crank.png",
+    "Waterlogged letter": "items/waterlogged-letter.png",
+    "Sluice seal": "items/sluice-seal.png",
+    "Brackenford chart": "items/brackenford-chart.png",
+    "Silt crystal": "items/silt-crystal.png",
+    "Antique key": "items/antique-key.png"
+  },
+  "battlers": {
+    "cael": {
+      "idle": "battlers/cael-idle.png",
+      "action": "battlers/cael-action.png",
+      "facing": "left",
+      "anchor": [
+        72,
+        133
+      ]
+    },
+    "iona": {
+      "idle": "battlers/iona-idle.png",
+      "action": "battlers/iona-action.png",
+      "facing": "left",
+      "anchor": [
+        72,
+        133
+      ]
+    },
+    "taran": {
+      "idle": "battlers/taran-idle.png",
+      "action": "battlers/taran-action.png",
+      "facing": "left",
+      "anchor": [
+        72,
+        133
+      ]
+    },
+    "reed": {
+      "idle": "battlers/reed-idle.png",
+      "action": "battlers/reed-action.png",
+      "facing": "right",
+      "anchor": [
+        72,
+        133
+      ]
+    },
+    "watcher": {
+      "idle": "battlers/watcher-idle.png",
+      "action": "battlers/watcher-action.png",
+      "facing": "right",
+      "anchor": [
+        72,
+        133
+      ]
+    },
+    "lantern-wisp": {
+      "idle": "battlers/lantern-wisp-idle.png",
+      "action": "battlers/lantern-wisp-action.png",
+      "facing": "right",
+      "anchor": [
+        72,
+        133
+      ]
+    },
+    "rust-mite": {
+      "idle": "battlers/rust-mite-idle.png",
+      "action": "battlers/rust-mite-action.png",
+      "facing": "right",
+      "anchor": [
+        72,
+        133
+      ]
+    },
+    "marsh-stalker": {
+      "idle": "battlers/marsh-stalker-idle.png",
+      "action": "battlers/marsh-stalker-action.png",
+      "facing": "right",
+      "anchor": [
+        72,
+        133
+      ]
+    },
+    "mire-sprite": {
+      "idle": "battlers/mire-sprite-idle.png",
+      "action": "battlers/mire-sprite-action.png",
+      "facing": "right",
+      "anchor": [
+        72,
+        133
+      ]
+    },
+    "shade": {
+      "idle": "battlers/shade-idle.png",
+      "action": "battlers/shade-action.png",
+      "facing": "right",
+      "anchor": [
+        72,
+        133
+      ]
+    },
+    "road-raider": {
+      "idle": "battlers/road-raider-idle.png",
+      "action": "battlers/road-raider-action.png",
+      "facing": "right",
+      "anchor": [
+        72,
+        133
+      ]
+    },
+    "cave-keeper": {
+      "idle": "battlers/cave-keeper-idle.png",
+      "action": "battlers/cave-keeper-action.png",
+      "facing": "right",
+      "anchor": [
+        72,
+        133
+      ]
+    },
+    "survey-sentinel": {
+      "idle": "battlers/survey-sentinel-idle.png",
+      "action": "battlers/survey-sentinel-action.png",
+      "facing": "right",
+      "anchor": [
+        72,
+        133
+      ]
+    },
+    "green-warden": {
+      "idle": "battlers/green-warden-idle.png",
+      "action": "battlers/green-warden-action.png",
+      "facing": "right",
+      "anchor": [
+        72,
+        133
+      ]
+    },
+    "glass-sentinel": {
+      "idle": "battlers/glass-sentinel-idle.png",
+      "action": "battlers/glass-sentinel-action.png",
+      "facing": "right",
+      "anchor": [
+        72,
+        133
+      ]
+    },
+    "glass-keeper": {
+      "idle": "battlers/glass-keeper-idle.png",
+      "action": "battlers/glass-keeper-action.png",
+      "facing": "right",
+      "anchor": [
+        72,
+        133
+      ]
+    },
+    "moss-stalker": {
+      "idle": "battlers/moss-stalker-idle.png",
+      "action": "battlers/moss-stalker-action.png",
+      "facing": "right",
+      "anchor": [
+        72,
+        133
+      ]
+    },
+    "briar-wisp": {
+      "idle": "battlers/briar-wisp-idle.png",
+      "action": "battlers/briar-wisp-action.png",
+      "facing": "right",
+      "anchor": [
+        72,
+        133
+      ]
+    },
+    "sluice-mite": {
+      "idle": "battlers/sluice-mite-idle.png",
+      "action": "battlers/sluice-mite-action.png",
+      "facing": "right",
+      "anchor": [
+        72,
+        133
+      ]
+    },
+    "glass-wisp": {
+      "idle": "battlers/glass-wisp-idle.png",
+      "action": "battlers/glass-wisp-action.png",
+      "facing": "right",
+      "anchor": [
+        72,
+        133
+      ]
+    },
+    "glass-mite": {
+      "idle": "battlers/glass-mite-idle.png",
+      "action": "battlers/glass-mite-action.png",
+      "facing": "right",
+      "anchor": [
+        72,
+        133
+      ]
+    },
+    "summit-stalker": {
+      "idle": "battlers/summit-stalker-idle.png",
+      "action": "battlers/summit-stalker-action.png",
+      "facing": "right",
+      "anchor": [
+        72,
+        133
+      ]
+    }
+  }
+}

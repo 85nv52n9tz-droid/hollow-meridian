@@ -1,0 +1,28 @@
+.pubPanel{display:grid;gap:8px;text-align:center}.pubPanel h3{font-family:Georgia,serif;color:#f7d8a0;margin:4px 0}.pubPanel p{line-height:1.35}.pubSeats{display:flex;justify-content:center;gap:8px}.pubSeat{display:grid;gap:4px;justify-items:center;min-width:0;font-size:12px}.pubSeat canvas{border-radius:50%;border:1px solid #a58551;background:#13263e;image-rendering:pixelated}.pubSeat span{color:#c6a97d;font-size:10px}.pubTable{margin:0 auto;background:linear-gradient(135deg,#74533b,#342716);color:#ffe8c0;border:1px solid #b3864d;padding:8px 12px;border-radius:50%;width:80%;font-size:12px}
+/* An evening happens in the world rather than as a full-screen menu. */
+#pubConversation{position:absolute;inset:0;z-index:8;pointer-events:none;color:#f4e6c8}
+.pubSpeech{position:absolute;visibility:hidden;transform:translate(-50%,-100%);width:max-content;max-width:min(76%,300px);padding:9px 12px 10px;background:linear-gradient(145deg,#29435bf8,#14273dfc);border:1.5px solid #d3b782;border-radius:10px;box-shadow:0 4px 10px #07101dbb;text-align:left}
+.pubSpeech::before,.pubSpeech::after{content:'';position:absolute;left:var(--pub-tail,50%);transform:translateX(-50%);width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:11px solid #d3b782;bottom:-11px}
+.pubSpeech::after{border-top-color:#172d45;bottom:-8px;border-left-width:6px;border-right-width:6px;border-top-width:9px}
+.pubSpeech.pubBelow{transform:translate(-50%,0)}.pubSpeech.pubBelow::before,.pubSpeech.pubBelow::after{bottom:auto;top:-11px;border-top:0;border-bottom:11px solid #d3b782}.pubSpeech.pubBelow::after{top:-8px;border-bottom-color:#253d54;border-bottom-width:9px}
+.pubSpeech b{display:block;font:700 13px Georgia,serif;color:#f1cd84;margin-bottom:4px}.pubSpeech p{margin:0;font:15px/1.32 Georgia,serif;color:#f6ead6;overflow-wrap:break-word}.pubSpeechIn{animation:pubSpeak .22s ease-out}
+@keyframes pubSpeak{from{opacity:.15}to{opacity:1}}
+.pubDock{position:absolute;bottom:max(10px,env(safe-area-inset-bottom,0px));left:8px;right:8px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px 5px 6px;background:linear-gradient(#182b42e8,#101c30ee);border:1px solid #c6a96a88;border-radius:9px;pointer-events:auto;box-shadow:0 2px 12px #060e17aa}
+.pubStatus{font:11px/1.1 Arial,sans-serif;color:#dfc898;letter-spacing:.04em;text-align:center}
+.pubControls{display:flex;gap:5px;justify-content:center;width:100%;flex-wrap:wrap}.pubControls button{min-height:44px;min-width:44px;flex:1 1 44px;max-width:110px;padding:4px 3px;font:700 12px Georgia,serif;border:1px solid #b99b64;border-radius:6px;background:linear-gradient(#34516f,#172c46);color:#f7e1b0}.pubControls [data-pub=leave]{background:linear-gradient(#66513e,#302838)}
+@media(max-width:340px){.pubSpeech p{font-size:13px}.pubSpeech{padding:8px 9px;max-width:80%}.pubControls{gap:3px}.pubControls button{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.pubSpeechIn{animation:none}}
+
+/* Keep all seated friends visible while the speaking person's pointer follows
+   their head. A slim stem spans the projected difference in seat depth. */
+.pubSpeech{max-width:min(72%,248px)}
+.pubSpeech:not(.pubBelow)::before{bottom:calc(-11px - var(--pub-stem,0px));}
+.pubSpeech:not(.pubBelow)::after{bottom:calc(-1px - var(--pub-stem,0px));height:var(--pub-stem,0px);width:2px;border:0;background:#d3b782}
+@media(max-width:340px){.pubSpeech{max-width:min(76%,220px)}}
+
+/* The dialogue itself is a full-size touch target; the dock stays separate. */
+.pubSpeech.pubTappable{pointer-events:auto;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.pubBubbleTap{position:absolute;inset:0;width:100%;height:100%;min-height:44px;min-width:44px;border:0;padding:0;background:transparent!important;box-shadow:none!important;border-radius:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pubBubbleTap[hidden]{display:none!important}
+.pubBubbleTap:focus-visible{outline:2px solid #f1cd84;outline-offset:3px}
+.pubSpeech::before,.pubSpeech::after{pointer-events:none}

@@ -1,0 +1,3 @@
+#fieldHint{position:absolute;z-index:2;top:calc(var(--top) + 66px);left:14px;max-width:min(84vw,360px);padding:7px 10px;border:1px solid #a3c3cb;border-radius:7px;background:#10283ae8;color:#c8f3eb;font:700 13px/1.2 Georgia,serif;box-shadow:0 3px 9px #091b2c99;pointer-events:none}
+#fieldHint[hidden],#game.busy #fieldHint{display:none}
+.campaignChoice{display:grid;gap:12px;color:#e2eef3}.campaignChoice small{color:#e3c28b;font:700 12px/1.3 Georgia,serif;letter-spacing:.08em}.campaignChoice h2{font-size:26px;color:#ffe4ac}.campaignChoice p{font-size:15px;line-height:1.5}.campaignChoice button{min-height:48px}.campaignChoice .tip{font-size:13px}

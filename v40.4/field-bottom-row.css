@@ -1,0 +1,88 @@
+/* Field control layout only. Keep nav/top HUD, pointer areas and handlers intact. */
+#game #mountBtn{
+ bottom:calc(var(--bottom) + 64px);
+}
+/* The existing blue contextual control sits above Ride/Dismount. */
+#game.with-mount .controls #interact {
+ bottom:54px; /* controls baseline +72; mount baseline +64; 54px high, 8px gap */
+}
+#game.with-mount .controls #sideQuestBtn {
+ bottom:116px;
+}
+/* Optional tracker uses the actual space between the original 84px joystick
+   and fixed mount target. Its dismiss target stays a full 44px. */
+#game #frame #wayfinderHUD,
+#game:has(#sideQuestBtn:not([hidden])) #frame #wayfinderHUD,
+#game.with-mount:has(#sideQuestBtn:not([hidden])) #frame #wayfinderHUD{
+ left:102px;
+ right:calc(12% + clamp(24px,7vw,28px) + 8px);
+ bottom:calc(var(--bottom) + 64px);
+ transform:none;
+ width:auto;
+ max-width:none;
+ min-height:54px;
+ align-items:stretch;
+}
+#game #frame #wayfinderHUD [data-pin-route]{
+ flex:1 1 0;min-width:0;padding:4px 5px;
+}
+#game #frame #wayfinderHUD [data-pin-route] strong,
+#game #frame #wayfinderHUD [data-pin-route] span {
+ white-space:normal;
+ overflow:visible;
+ text-overflow:clip;
+ overflow-wrap:anywhere;
+ line-height:1.2;
+}
+#game #frame #wayfinderHUD [data-pin-dismiss] {
+ flex:0 0 44px;min-width:44px;min-height:44px;padding:0;
+}
+/* Even without an owned/available mount, a visible optional card must not
+   collide with the contextual control: keep the same reserved right column. */
+#game:not(.with-mount):has(#wayfinderHUD:not([hidden])) .controls .ctrlright{
+ display:block;position:absolute;right:0;bottom:0;width:55vw;height:0;max-width:55vw;pointer-events:none;
+}
+#game:not(.with-mount):has(#wayfinderHUD:not([hidden])) .controls #interact,
+#game:not(.with-mount):has(#wayfinderHUD:not([hidden])) .controls #sideQuestBtn{
+ position:absolute;right:0;margin:0;max-width:55vw;min-height:44px;pointer-events:auto;white-space:normal;overflow-wrap:anywhere;
+}
+#game:not(.with-mount):has(#wayfinderHUD:not([hidden])) .controls #interact{
+ bottom:54px;height:54px;min-height:54px;max-height:54px;padding:5px 9px;font-size:12px;line-height:1.12;
+}
+#game:not(.with-mount):has(#wayfinderHUD:not([hidden])) .controls #sideQuestBtn{bottom:116px;}
+#game:not(.with-mount):has(#wayfinderHUD:not([hidden])) .controls #interact[hidden],
+#game:not(.with-mount):has(#wayfinderHUD:not([hidden])) .controls #sideQuestBtn[hidden]{display:none;}
+
+/* Keep the blue control touch target at 44px, trim excess vertical space. */
+#game.with-mount .controls #interact,
+#game:not(.with-mount):has(#wayfinderHUD:not([hidden])) .controls #interact{
+ height:44px;min-height:44px;max-height:44px;padding:3px 9px;
+}
+#game.with-mount .controls #sideQuestBtn,
+#game:not(.with-mount):has(#wayfinderHUD:not([hidden])) .controls #sideQuestBtn{
+ bottom:106px;
+}
+/* Five existing navigation targets maintain their exact hitboxes and anchor
+   points. Only their painted brass-and-blue faces/icons get a little smaller. */
+#game :is(#journalBtn,#bagBtn,#equipBtn,#partyBtn,#worldMap){
+ isolation:isolate;border-color:transparent;background:none;box-shadow:none;
+}
+#game :is(#journalBtn,#bagBtn,#equipBtn,#partyBtn,#worldMap)::before{
+ content:'';position:absolute;inset:3px 4px;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse at top,#39577c88,transparent 68%),linear-gradient(#203e61,#101f40 54%,#0b1530);
+ border:1px solid var(--foil);border-radius:14px 14px 6px 6px;box-shadow:var(--rim);
+}
+#game :is(#journalBtn,#bagBtn,#equipBtn,#partyBtn,#worldMap) .sigil{width:23px;height:23px}
+#game :is(#journalBtn,#bagBtn,#equipBtn,#partyBtn,#worldMap) small{font-size:10px}
+@media(max-width:350px){
+ #game :is(#journalBtn,#bagBtn,#equipBtn,#partyBtn,#worldMap)::before{inset:3px 2px}
+ #game #journalBtn small{font-size:9px}
+}
+/* Extra breathing room on 320px screens keeps naturally wrapping titles
+   and destinations below the blue slot without hiding any text. */
+@media(max-width:350px){
+ #game.with-mount .controls #interact,
+ #game:not(.with-mount):has(#wayfinderHUD:not([hidden])) .controls #interact{bottom:72px}
+ #game.with-mount .controls #sideQuestBtn,
+ #game:not(.with-mount):has(#wayfinderHUD:not([hidden])) .controls #sideQuestBtn{bottom:124px}
+}
